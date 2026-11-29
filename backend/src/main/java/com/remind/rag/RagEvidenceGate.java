@@ -45,6 +45,10 @@ public final class RagEvidenceGate {
     private static final Pattern PUBLIC_BODY = Pattern.compile("나라|국가|정부|지자체|시청|구청|보건소|공단");
     private static final Pattern MONEY_HELP = Pattern.compile("돈|경제|부담|도움|지원|받을|받는");
     private static final Pattern CARE_MONEY_HELP = Pattern.compile("경제적지원|금전적도움|경제적도움|지원받을돈|돈받을|돈을덜");
+    private static final Pattern GENERAL_BENEFITS = Pattern.compile(
+        "^(?:그럼|그러면|혹시|제가|저희가|우리가|지금|어떤|저도|저희도)*"
+        + "(?:받을수있는|받을만한|신청할수있는)지원(?:은|이|도)?"
+        + "(?:뭐|무엇|어떤|있|없|궁금|알려|어디|어떻게)");
 
     public record Result(String reply, List<Models.Source> sources, Models.RagInfo rag) { }
 
@@ -55,11 +59,16 @@ public final class RagEvidenceGate {
         // can still request another kind of registered knowledge.
         normalized = NEGATED_TOPIC.matcher(normalized).replaceAll("");
         return KNOWLEDGE.matcher(normalized).find()
+            || GENERAL_BENEFITS.matcher(normalized).find()
             || (FACILITY.matcher(normalized).find() && LOCATION.matcher(normalized).find())
             || (EVENT.matcher(normalized).find() && INFORMATION.matcher(normalized).find())
             || (CARE.matcher(normalized).find()
                 && ((PUBLIC_BODY.matcher(normalized).find() && MONEY_HELP.matcher(normalized).find())
                     || CARE_MONEY_HELP.matcher(normalized).find()));
+    }
+
+    static boolean isGeneralBenefitsQuestion(String question) {
+        return GENERAL_BENEFITS.matcher(normalize(question)).find();
     }
 
     public Result resolve(String question, List<Models.Knowledge> retrieved, Models.ModelPlan plan) {
