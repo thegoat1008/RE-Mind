@@ -130,6 +130,26 @@ class ChatbotServiceTest {
         assertFalse(response.reply().contains("확정 지급"));
     }
 
+    @Test void caregiverCanMoveFromEmpathyToBenefitInformationWithoutSelectingAMode() {
+        RagDocument dementiaSupport = RagDocument.create("WELFARE", "test-dementia-care", "POLICY",
+            "치매 돌봄 지원 안내", "치매 가족의 돌봄 지원을 알아보는 시험용 공공 자료입니다. 대상과 신청 방법은 담당 기관에서 확인합니다.",
+            FAMILY_DOCUMENT.sourceUrl(), "", CLOCK.instant());
+        KnowledgeIndex index = new KnowledgeIndex(List.of(dementiaSupport));
+        ChatbotService chatbot = new ChatbotService(gateway, index::search, CLOCK);
+
+        var first = chatbot.chat(session, request("오늘 돌보느라 너무 지쳤어요"));
+        assertEquals("NOT_REQUESTED", first.rag().status());
+
+        String question = "받을 수 있는 지원이 있을까요?";
+        var second = chatbot.chat(session, request(question));
+        assertEquals("SUPPORTED", second.rag().status());
+        assertEquals("POLICY", second.sources().get(0).sourceKind());
+        assertTrue(dementiaSupport.content().contains(second.sources().get(0).text()));
+        assertEquals(second.sources(), chatbot.detail(session).messages().get(3).sources());
+        assertEquals(question, gateway.contexts.get(1).message());
+        assertEquals(4, second.historySize());
+    }
+
     @Test void policySourceKeepsImportProvenanceWithoutInventingHumanReviewDate() {
         var response = service.chat(session, request("가족요양비 신청 서류 알려줘"));
         assertEquals("SUPPORTED", response.rag().status());

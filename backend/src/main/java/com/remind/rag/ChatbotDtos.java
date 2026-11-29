@@ -13,7 +13,9 @@ public final class ChatbotDtos {
         @NotBlank @Pattern(regexp="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}") String requestId,
         @NotBlank @Size(max=2000) String message,
         @NotBlank @Pattern(regexp="TEXT|VOICE") String inputKind) { }
-    public record Turn(String role, String text) { }
+    public record Turn(String role, String text, List<Models.Source> sources) {
+        public Turn(String role, String text) { this(role, text, List.of()); }
+    }
     public record Context(String message, List<Turn> history, List<Models.Knowledge> knowledge,
                           String today, String timezone) { }
     public record Answer(String reply, List<Models.Evidence> evidence) { }
