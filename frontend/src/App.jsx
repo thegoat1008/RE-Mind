@@ -14,12 +14,13 @@ const parents = {
   'signup-complete': 'verify', 'care-registration': 'signup-complete', 'family-setup': 'care-registration',
   notifications: 'home', 'add-event': 'calendar', 'event-detail': 'calendar',
   'delete-event': 'event-detail', 'event-voice': 'calendar', 'family-calendar': 'family-codes',
-  'chat-voice': 'chat', 'chat-history': 'chat-modes', 'chat-crisis': 'chat',
+  'chat-crisis': 'chat',
   'write-mode': 'community', 'write-post': 'community', post: 'community', 'empathy-post': 'community',
   'family-codes': 'settings', hospitals: 'settings', policies: 'settings', emergency: 'settings',
 }
 function currentScreen(route) {
   const key = route.replace(/^#\/?/, '').split('?')[0]
+  if (['chat-modes', 'chat-voice', 'chat-history'].includes(key)) return 'chat'
   if (key === 'write-mode') return 'write-post'
   if (key === 'empathy-post') return 'post'
   return screenNames.has(key) ? key : 'welcome'
@@ -142,7 +143,7 @@ export default function App() {
   }
   async function activate({ name, label, eventId }) {
     if (name.startsWith('tab/')) {
-      return go({ home: 'home', calendar: 'calendar', chat: 'chat-modes', community: 'community', settings: 'settings' }[name.slice(4)])
+      return go({ home: 'home', calendar: 'calendar', chat: 'chat', community: 'community', settings: 'settings' }[name.slice(4)])
     }
     if (communityScreens.has(screen)) {
       if (name === '뒤로 버튼') return community.back()
@@ -167,7 +168,7 @@ export default function App() {
     }
     if (label === '로그아웃') return go('login')
     if (name === 'Notification') return go('notifications')
-    if (name === '대화 버튼' || (screen.startsWith('home') && /온이와 대화하기/.test(label))) return go('chat-modes')
+    if (name === '대화 버튼' || (screen.startsWith('home') && /온이와 대화하기/.test(label))) return go('chat')
     if (label === '전체보기') return go('calendar')
     if (label === '관리' || name === '코드 공유' || (name === '카드' && /가족/.test(label))) return go('family-codes')
     if (name === 'EventItem' || name === 'event-card') {
@@ -178,7 +179,6 @@ export default function App() {
     if (name === '일정 추가 FAB') return startEvent()
     if (name === '말로 추가') return go('event-voice')
     if (name === 'icon/mic' || name === '말로 쓰기') {
-      if (screen.startsWith('chat')) return go('chat-voice')
       return setToast('음성 인식은 아직 연결되지 않았어요. 직접 입력해 주세요.')
     }
     if (name === '전화 버튼' || name === 'call') return setToast('전화 연결 전시용 버튼이에요. 실제 통화는 시작하지 않아요.')
@@ -224,13 +224,6 @@ export default function App() {
       return saveEvent()
     }
     if (screen === 'event-voice' && /수정/.test(label)) return startEvent()
-    if (screen === 'chat-modes') {
-      if (name === '이전 대화') return go('chat-history')
-      if (name === '모드 카드') return go('chat')
-    }
-    if (screen === 'chat-history' && name === '대화 카드') return go('chat')
-    if (screen === 'chat-voice' && name === 'Button (앱 화면)') return go('chat')
-    if (screen === 'chat' && name === '보내기') return setToast('입력한 내용은 전송되지 않아요. AI 답변은 서버 연동 후 받을 수 있어요.')
     if (screen === 'settings') {
       if (/병원 찾기/.test(label)) return go('hospitals')
       if (/치매 정책/.test(label)) return go('policies')
