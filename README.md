@@ -1,5 +1,19 @@
 # RE-mind
 
+## macOS에서 온이 채팅 실행하기
+
+JDK 17, Node.js 22.12 이상과 npm 또는 pnpm을 준비합니다. 처음 받았다면 `backend/rag.env.example`을 `backend/.env.rag`로 복사해 `GEMINI_API_KEY`와 `PUBLIC_DATA_SERVICE_KEY`를 입력합니다. 이전 작업 폴더에 설정한 키는 `RAG_ENV_FILE='/기존/폴더/backend/.env.rag'` 환경변수로 지정할 수도 있습니다.
+
+저장소 루트의 터미널에서 다음 명령을 실행합니다. VS Code와 IntelliJ에서 같은 명령을 사용할 수 있습니다.
+
+```bash
+bash scripts/start-oni.sh
+```
+
+[온이와 대화하기](http://127.0.0.1:5180/#/chat)를 열고 메시지를 입력하세요. Vite가 커뮤니티 요청은 8081, AI 요청은 8083으로 전달합니다. 두 서버는 각자의 로컬 H2 DB를 사용합니다. 최초 실행에서 복지 정책을 수집하며, 자료가 0건이면 종료 후 `bash scripts/start-oni.sh --import-policy`로 다시 수집할 수 있습니다. 실제 Gemini 답변에는 인터넷 연결과 유효한 키가 필요합니다. 종료는 터미널에서 Ctrl+C입니다. 팀 MySQL 설정은 [AI 서버 문서](backend/README-RAG.md)를 참고하세요.
+
+커뮤니티의 별도 실행 방법은 [COMMUNITY.md](COMMUNITY.md)를 참고하세요.
+
 Spring Boot + React(JavaScript) + Aiven MySQL 웹앱입니다.
 
 ## 필요한 프로그램
@@ -149,13 +163,15 @@ docs: 프로젝트 실행 방법 수정
 
 연결 참고: [Aiven MySQL 연결 정보](https://aiven.io/docs/products/mysql/howto/connect-with-dbeaver), [Aiven TLS 인증서](https://aiven.io/docs/platform/concepts/tls-ssl-certificates)
 
-## 온이 AI MVP — VS Code로 시작하기
+## 이전 온이 MVP 데모 실행
 
-AI 기능의 로컬 시연에는 Aiven 없이 사용하는 `oni` 프로필이 있다. `RE-Mind.code-workspace`를 VS Code에서 열고 추천 Java 확장을 설치한 뒤, `Terminal → Run Task`에서 `온이: 프런트 의존성 설치`, `온이: 백엔드 실행`, `온이: 프런트 실행`을 순서대로 실행한다. 백엔드와 프런트는 별도 터미널에서 계속 실행된다.
+현재 RAG 버전은 VS Code에서 `Terminal → Run Task → 온이: RAG 앱 실행 (macOS)`를 선택하거나 위의 `bash scripts/start-oni.sh` 명령으로 시작한다.
+
+이전 모드 선택형 데모의 로컬 시연에는 Aiven 없이 사용하는 `oni` 프로필이 있다. `RE-Mind.code-workspace`를 VS Code에서 열고 추천 Java 확장을 설치한 뒤, `Terminal → Run Task`에서 `온이: 프런트 의존성 설치`, `온이: 백엔드 실행`, `온이: 프런트 실행`을 순서대로 실행한다. 백엔드와 프런트는 별도 터미널에서 계속 실행된다.
 
 실행 후 기본 주소 `http://localhost:5173/#/chat-modes`로 온이 대화 모드를 연다. AI API는 `oni` 프로필에서만 활성화되며, 일반 `dev`·`prod` 실행에서는 제공하지 않는다.
 
-터미널에서는 저장소 루트에서 `sh scripts/start-backend.sh`를 실행하고, 다른 터미널의 `frontend` 폴더에서 `npm ci` 후 `npm run dev`를 실행한다. Java 17과 Node.js가 필요하며 전역 Gradle은 필요 없다.
+터미널에서는 저장소 루트에서 `sh scripts/start-backend.sh`를 실행하고, 다른 터미널의 `frontend` 폴더에서 `npm ci` 후 `npm run dev -- --mode oni`를 실행한다. Java 17과 Node.js가 필요하며 전역 Gradle은 필요 없다.
 
 기본 모드는 **외부 AI를 호출하지 않는 데모**다. 실제 Gemini 연결은 `.env`에 `ONI_AI_PROVIDER=gemini`, `GEMINI_API_KEY`, `GEMINI_MODEL`을 설정한 뒤 백엔드를 재시작한다. Gemini 오류를 데모 답변으로 대체하지 않는다. 무료 API 시연은 가상 정보만 사용하고 [공식 이용 조건](https://ai.google.dev/gemini-api/terms)을 확인한다.
 

@@ -11,11 +11,13 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
+@Profile("oni")
 public class AiService {
     public static final String NOTICE="로컬 MVP예요. 가상 상황으로 테스트해 주세요. 온이는 의료 진단이나 전문 상담을 대신하지 않아요.";
     private final AiGateway ai;

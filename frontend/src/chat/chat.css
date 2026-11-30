@@ -1,0 +1,15 @@
+.oni-composer { z-index: 1; }
+.oni-composer .design-input { font-size: 17px; }
+.oni-composer button, .oni-messages button, .oni-sources summary { cursor: pointer; }
+.oni-composer button:disabled { opacity: .55; cursor: default; }
+.oni-messages { flex: 1; min-height: 0; height: auto; width: 100%; }
+.oni-messages > * { flex-shrink: 0; }
+.oni-bubble { max-width: calc(100% - 40px); overflow-wrap: anywhere; white-space: pre-wrap; font-size: 18px; line-height: 1.55; }
+.oni-user { color: white; }
+.oni-notice { padding: 12px 16px; border-radius: 14px; background: #f4f5f2; }
+.oni-notice button, .oni-sources a { color: #305d29; text-decoration: underline; }
+.oni-sources { margin-top: 8px; width: 100%; font-size: 14px; }
+.oni-sources ul { margin: 8px 0 0; padding-left: 18px; }
+.oni-sources li + li { margin-top: 8px; }
+.oni-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.oni-suggestions button { border: 1px solid #d5e0d1; border-radius: 24px; padding: 8px 12px; font-size: 15px; }
