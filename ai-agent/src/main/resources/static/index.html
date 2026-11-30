@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#234f46">
+  <title>RE-Mind · 온이 챗봇</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="chat-app">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="RE-Mind 온이 챗봇"><span class="brand-mark" aria-hidden="true">온</span><span>RE-Mind<small>돌봄 이야기를 함께 나누는 온이</small></span></a>
+      <button id="reset-button" class="button secondary" type="button" disabled>새 대화</button>
+    </header>
+    <section class="chat-panel" aria-labelledby="chat-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">CARE CONVERSATION</p><h1 id="chat-title">오늘은 어떤 이야기를 나눌까요?</h1><p class="intro-copy">마음을 나누고, 필요한 지원을 등록된 자료에서 찾아봐요.</p></div>
+        <div class="connection"><span id="provider" class="provider" role="status">연결 상태 확인 중</span><span id="model" class="model"></span><span id="verification-time" class="verification-time"></span></div>
+      </div>
+      <p id="notice" class="notice" role="status">서버의 Gemini 설정을 확인하고 있어요.</p>
+      <aside id="setup" class="setup" hidden>
+        <strong>VS Code에서 API 키를 먼저 설정해 주세요.</strong>
+        <ol><li>VS Code 상단 <b>Terminal → Run Task…</b>를 열어요.</li><li><b>챗봇: API 키 설정</b>을 실행하고, 열린 터미널에서 키를 입력해요.</li><li><b>챗봇: 실행</b>으로 서버를 다시 시작한 뒤 아래 버튼을 눌러요.</li></ol>
+        <p>이 화면에서는 API 키를 받지 않아요. 키는 로컬 서버 설정에만 보관해요.</p>
+        <button id="refresh-button" class="button secondary" type="button">설정 상태 다시 확인</button>
+      </aside>
+      <div id="global-error" class="error-banner" role="alert" hidden></div>
+      <div class="scope"><span class="scope-dot" aria-hidden="true"></span><p>등록된 정책·법률 요약자료 3건에서 검색해요. 모든 제도를 포함하지 않으며, 근거가 없으면 확인하지 못했다고 안내해요. 진단이나 전문 상담을 대신하지 않아요.</p></div>
+      <div id="chat-history" class="chat-history" role="log" aria-label="온이와 나눈 대화" aria-live="polite" aria-relevant="additions"></div>
+      <div class="suggestions" aria-label="대화 시작 예시">
+        <button type="button" data-example="오늘 많이 지쳤어. 이야기 좀 들어줘." disabled>오늘 많이 지쳤어. 이야기 좀 들어줘.</button>
+        <button type="button" data-example="가족요양비 조건 알려줘." disabled>가족요양비 조건 알려줘.</button>
+      </div>
+      <div id="chat-status" class="chat-status" role="status"></div>
+      <div id="retry-box" class="retry-box" hidden><p id="retry-message"></p><div class="inline-actions"><button id="retry-button" class="button secondary" type="button">같은 요청 다시 보내기</button><button id="dismiss-retry" class="text-button" type="button">닫기</button></div></div>
+      <form id="chat-form">
+        <label for="message">온이에게 보낼 이야기</label>
+        <textarea id="message" rows="3" maxlength="2000" placeholder="지금 마음이나 궁금한 지원 제도를 이야기해 주세요." required disabled></textarea>
+        <div class="composer-actions"><button id="voice-button" class="button secondary" type="button" disabled>음성으로 입력</button><span id="input-kind" class="input-kind">직접 입력</span><span id="character-count" class="character-count">0 / 2,000</span><button id="send-button" class="button primary" type="submit" disabled>보내기 <span aria-hidden="true">↑</span></button></div>
+      </form>
+      <div id="voice-consent" class="voice-consent" hidden><strong>브라우저 음성인식을 시작할까요?</strong><p>브라우저가 음성을 외부 음성인식 서비스로 전송할 수 있어요. 변환된 글을 확인하고 수정한 뒤 직접 보내면 돼요. 가상 사례로 시험해 주세요.</p><div class="inline-actions"><button id="start-voice" class="button secondary" type="button">확인하고 시작</button><button id="cancel-voice" class="text-button" type="button">취소</button></div></div>
+      <p id="voice-help" class="small-help">음성은 브라우저가 글로 바꿔요. 이 서버에는 보내기를 누른 텍스트만 전송돼요.</p>
+    </section>
+    <footer class="page-footer"><p>시험할 때는 실제 이름·연락처·건강정보 대신 가상 사례를 사용해 주세요.</p><p>대화는 현재 브라우저 세션과 서버 메모리에만 남아요. 새 대화·세션 만료·서버 재시작 시 사라질 수 있어요.</p></footer>
+  </main>
+</body>
+</html>

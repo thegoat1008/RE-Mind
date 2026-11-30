@@ -1,0 +1,9 @@
+.env
+.env-setup-*
+.gradle/
+build/
+bin/
+.idea/
+*.iml
+
+.gradle-user-home/

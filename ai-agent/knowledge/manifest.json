@@ -1,0 +1,52 @@
+[
+  {
+    "id": "nhis-recognition",
+    "title": "장기요양인정 신청과 절차",
+    "category": "POLICY",
+    "sourceUrl": "https://www.nhis.or.kr/static/html/wbda/c/wbdac02.html",
+    "reviewedAt": "2026-10-24",
+    "keywords": [
+      "장기요양",
+      "인정신청",
+      "등급",
+      "신청절차",
+      "지원제도",
+      "돌봄비용",
+      "경제적지원"
+    ],
+    "textFile": "text/nhis-recognition.txt"
+  },
+  {
+    "id": "nhis-benefits",
+    "title": "장기요양급여의 종류와 이용",
+    "category": "POLICY",
+    "sourceUrl": "https://www.nhis.or.kr/static/html/wbda/c/wbdac04.html",
+    "reviewedAt": "2026-10-24",
+    "keywords": [
+      "장기요양",
+      "방문요양",
+      "주야간보호",
+      "주간보호",
+      "재가급여",
+      "시설급여",
+      "돌봄비용",
+      "지원제도"
+    ],
+    "textFile": "text/nhis-benefits.txt"
+  },
+  {
+    "id": "law-family-benefit",
+    "title": "노인장기요양보험법 제24조 가족요양비",
+    "category": "LAW",
+    "sourceUrl": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030962057",
+    "reviewedAt": "2026-10-24",
+    "keywords": [
+      "가족요양비",
+      "가족돌봄수당",
+      "가족요양",
+      "노인장기요양보험법",
+      "제24조"
+    ],
+    "textFile": "text/law-family-benefit.txt"
+  }
+]
