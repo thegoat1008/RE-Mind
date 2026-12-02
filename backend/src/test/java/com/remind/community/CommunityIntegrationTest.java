@@ -1,6 +1,8 @@
 package com.remind.community;
 
 import static org.junit.jupiter.api.Assertions.*;
+import jakarta.persistence.EntityManagerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -17,6 +19,14 @@ import org.springframework.web.client.RestClient;
 @ActiveProfiles("community-test")
 class CommunityIntegrationTest {
     @Value("${local.server.port}") int port;
+    @Autowired EntityManagerFactory entityManagerFactory;
+    @Test
+    void communityDatabaseExcludesLegacyChatEntities() {
+        var entities = entityManagerFactory.getMetamodel().getEntities();
+        assertTrue(entities.stream().noneMatch(entity ->
+            entity.getJavaType().getPackageName().equals("com.remind.ai")));
+    }
+
     record Reply(int status, String body) {}
 
     Reply call(String method, String path, String token, Object body) {
