@@ -132,6 +132,8 @@ Content-Type: application/json
 GET /api/chatbot/conversation
 ```
 
+각 메시지의 `sources`는 검증한 출처 목록입니다. 화면을 다시 열 때도 발췌문과 공식 링크를 복원합니다. 일반 대화는 빈 목록을 반환합니다.
+
 ```json
 {
   "messages": [

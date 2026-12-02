@@ -68,42 +68,54 @@ public final class ChatbotService {
 
             String message = request.message().strip();
             String query = knowledgeQuery(message, state.lastKnowledgeQuestion);
-            List<Models.Knowledge> docs = query == null ? List.of() : knowledge.search(query);
-            RagEvidenceGate.Result result;
-            String provider;
-            if (query != null && docs.isEmpty()) {
-                result = evidenceGate.resolve(query, docs, null);
-                provider = "retrieval";
-            } else {
-                if (!gateway.configured())
-                    throw new Problem(503, "GEMINI_NOT_CONFIGURED", "Gemini API 키가 설정되지 않았습니다. 로컬 키 설정을 완료한 뒤 서버를 다시 실행해 주세요.", false);
-                int start = Math.max(0, state.messages.size() - CONTEXT_PAIRS * 2);
-                ChatbotDtos.Answer answer = gateway.generate(new ChatbotDtos.Context(message,
-                    List.copyOf(state.messages.subList(start, state.messages.size())), docs,
-                    LocalDate.now(clock).toString(), clock.getZone().getId()));
-                validateAnswer(answer);
-                if (query != null) {
-                    List<String> ids = answer.evidence().stream().map(Models.Evidence::chunkId).toList();
-                    result = evidenceGate.resolve(query, docs,
-                        new Models.ModelPlan(answer.reply(), ids, answer.evidence()));
-                } else {
-                    // Opting out of information retains the model's empathetic reply.
-                    // No source text was supplied, so unsupported citations are rejected.
-                    if (!answer.evidence().isEmpty()) throw invalidAnswer();
-                    result = new RagEvidenceGate.Result(answer.reply().strip(), List.of(),
-                        new Models.RagInfo("NOT_REQUESTED", "", 0));
-                }
-                provider = gateway.provider();
-            }
-            ChatbotDtos.Response response = new ChatbotDtos.Response(requestId, result.reply(), result.sources(),
-                result.rag(), provider, gateway.model(), gateway.liveVerified(), state.messages.size() + 2);
+            ChatbotDtos.Response response = createResponse(requestId, message, query, state.messages);
             // Commit both turns only after success. Failed calls remain retryable.
             state.messages.add(new ChatbotDtos.Turn("user", message));
-            state.messages.add(new ChatbotDtos.Turn("assistant", response.reply()));
+            state.messages.add(new ChatbotDtos.Turn("assistant", response.reply(), response.sources()));
             state.responses.put(requestId, new Cached(fingerprint, response));
             state.lastKnowledgeQuestion = query == null ? null : query.split("\\n후속 질문: ", 2)[0];
             return response;
         }
+    }
+
+    private ChatbotDtos.Response createResponse(String requestId, String message, String query,
+                                                 List<ChatbotDtos.Turn> history) {
+        List<Models.Knowledge> documents = query == null ? List.of() : knowledge.search(query);
+        RagEvidenceGate.Result result;
+        String provider;
+        if (query != null && documents.isEmpty()) {
+            result = evidenceGate.resolve(query, documents, null);
+            provider = "retrieval";
+        } else {
+            ChatbotDtos.Answer answer = askGemini(message, history, documents);
+            result = query == null ? conversationReply(answer) : verifiedReply(query, documents, answer);
+            provider = gateway.provider();
+        }
+        return new ChatbotDtos.Response(requestId, result.reply(), result.sources(), result.rag(),
+            provider, gateway.model(), gateway.liveVerified(), history.size() + 2);
+    }
+
+    private ChatbotDtos.Answer askGemini(String message, List<ChatbotDtos.Turn> history,
+                                         List<Models.Knowledge> documents) {
+        if (!gateway.configured())
+            throw new Problem(503, "GEMINI_NOT_CONFIGURED", "Gemini API 키가 설정되지 않았습니다. 로컬 키 설정을 완료한 뒤 서버를 다시 실행해 주세요.", false);
+        int start = Math.max(0, history.size() - CONTEXT_PAIRS * 2);
+        ChatbotDtos.Answer answer = gateway.generate(new ChatbotDtos.Context(message,
+            List.copyOf(history.subList(start, history.size())), documents,
+            LocalDate.now(clock).toString(), clock.getZone().getId()));
+        validateAnswer(answer);
+        return answer;
+    }
+
+    private static RagEvidenceGate.Result conversationReply(ChatbotDtos.Answer answer) {
+        if (!answer.evidence().isEmpty()) throw invalidAnswer();
+        return new RagEvidenceGate.Result(answer.reply().strip(), List.of(), new Models.RagInfo("NOT_REQUESTED", "", 0));
+    }
+
+    private RagEvidenceGate.Result verifiedReply(String query, List<Models.Knowledge> documents,
+                                                 ChatbotDtos.Answer answer) {
+        List<String> ids = answer.evidence().stream().map(Models.Evidence::chunkId).toList();
+        return evidenceGate.resolve(query, documents, new Models.ModelPlan(answer.reply(), ids, answer.evidence()));
     }
 
     public void reset(HttpSession session) {
@@ -124,6 +136,9 @@ public final class ChatbotService {
             && ((DEICTIC.matcher(compact).find() && POLICY_DETAIL.matcher(compact).find()) || SHORT_POLICY_DETAIL.matcher(compact).find()
                 || REGION_FRAGMENT.matcher(compact).matches());
         if (followup) return previous + "\n후속 질문: " + message;
+        // This app's broad benefit question needs topic words for the public welfare index.
+        if (explicitlyAsksKnowledge && RagEvidenceGate.isGeneralBenefitsQuestion(message))
+            return message + " 치매 돌봄 복지";
         return explicitlyAsksKnowledge ? message : null;
     }
 

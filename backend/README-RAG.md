@@ -170,7 +170,7 @@ java -jar build/libs/remind-backend-0.0.1-SNAPSHOT.jar \
 - `http://127.0.0.1:8083/api/chatbot/config`: 키 설정 여부와 실제 Gemini 호출 검증 상태
 - `http://127.0.0.1:8083/api/chatbot/knowledge/status`: DB 자료 종류별 보관 건수
 
-이 버전에는 새 채팅 화면이 없습니다. 주소를 열면 JSON이 보이는 것이 정상입니다. 대화 요청 예시와 기존 화면에 연결할 fetch 예시는 [API-RAG.md](API-RAG.md)에 있습니다.
+팀 채팅 화면은 [저장소 실행 안내](../README.md)에 따라 실행한 뒤 http://127.0.0.1:5180/#/chat 에서 엽니다. 위 API 주소는 JSON을 반환합니다. 요청과 응답 예시는 [API-RAG.md](API-RAG.md)에 있습니다.
 
 `configured=true`는 키 문자열이 설정되었다는 뜻입니다. 실제 호출 성공과는 다릅니다. Gemini 요청을 보내 유효한 응답을 받은 뒤 `liveVerified=true`가 됩니다. 자료 검색 결과가 없어 `provider=retrieval`로 답한 경우에는 Gemini 호출을 하지 않습니다.
 

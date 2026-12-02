@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "챗봇: Java 디버그",
+      "request": "launch",
+      "mainClass": "com.remind.familyai.FamilyAiApplication",
+      "projectName": "remind-family-ai-review",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "AI_PROVIDER": "gemini",
+        "AI_KNOWLEDGE_DIR": "./knowledge"
+      }
+    }
+  ]
+}
