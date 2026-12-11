@@ -95,6 +95,7 @@ export default function Component02() {
             <p className="design-322">비밀번호를 잊으셨나요?</p>
           </a>
         </div>
+        <div className="design-45" data-node-id="179:7025" data-name="spacer" />
         <a className="design-124" data-node-id="179:7013" data-name="Button (앱 화면)">
           <p className="design-125" data-node-id="I179:7013;24:968">
             로그인
@@ -115,7 +116,6 @@ export default function Component02() {
             구글로 로그인
           </p>
         </div>
-        <div className="design-45" data-node-id="179:7025" data-name="spacer" />
         <div className="design-326" data-node-id="179:7026" data-name="회원가입 안내">
           <p className="design-213" data-node-id="179:7027">
             처음이신가요?
