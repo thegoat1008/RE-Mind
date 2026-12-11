@@ -1,0 +1,337 @@
+/* Shared 2026 Figma surface and navigation. Keep screen components and their actions intact. */
+.desktop-stage { height: 100dvh; min-height: 0; overflow: hidden; }
+.app-viewport { transform: translateY(var(--preview-offset, 0px)) scale(var(--preview-scale, 1)); }
+.app-viewport,
+.app-viewport > .design-1 {
+  background: #f5f6f5;
+}
+
+.app-viewport .design-75 {
+  height: 100px;
+  padding: 8px 8px 42px;
+  border: 0;
+  border-radius: 30px 30px 0 0;
+  box-shadow: 0 -2px 10px #0000001a;
+}
+.app-viewport .design-75 .design-76 { gap: 4px; }
+.app-viewport .design-75 .design-77 {
+  width: 26px;
+  height: 26px;
+}
+.app-viewport .design-75 .design-76 > p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Home cards: dimensions and surfaces from the updated home frames. */
+[data-screen='home'] .design-230,
+[data-screen='home-empty'] .design-256 {
+  gap: 18px;
+  padding-top: 18px;
+  padding-bottom: 112px;
+}
+[data-screen='home'] .design-232,
+[data-screen='home-empty'] .design-260 { color: #000; }
+[data-screen='home'] .design-233 { font-size: 22px; line-height: 28px; }
+[data-screen='home'] .design-233 { height: 28px; }
+[data-screen='home'] .design-234 { height: 23px; font-size: 16px; line-height: 23px; }
+[data-screen='home'] .design-235 { width: 44px; height: 44px; border-width: 1px; }
+[data-screen='home'] .home-notification,
+[data-screen='home-empty'] .home-notification { position: relative; width: 44px; height: 44px; border: 1px solid #e1e6e4; border-radius: 50%; background: #fff; }
+[data-screen='home'] .home-notification img,
+[data-screen='home-empty'] .home-notification img { filter: brightness(0); }
+[data-screen='home'] .home-notification.has-unread::after,
+[data-screen='home-empty'] .home-notification.has-unread::after { content: ''; position: absolute; top: 8px; right: 7px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #ef4444; }
+[data-screen='home'] .design-236,
+[data-screen='home-empty'] .design-258 {
+  height: 132px;
+  min-height: 132px;
+  gap: 12px;
+  padding: 18px 16px;
+  background: #e1f0dc;
+  border: 1px solid #cce3c4;
+}
+[data-screen='home'] .design-238 { gap: 10px; }
+[data-screen='home'] .design-239,
+[data-screen='home-empty'] .design-258 .design-239 {
+  height: 44px;
+  color: #000;
+  font-size: 16px;
+  line-height: 22px;
+}
+[data-screen='home'] .design-240,
+[data-screen='home'] .design-241 { line-height: 22px; }
+[data-screen='home'] .design-242,
+[data-screen='home-empty'] .design-242 {
+  height: 42px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #4ba637;
+}
+[data-screen='home'] .design-243,
+[data-screen='home-empty'] .design-243 {
+  width: auto;
+  height: 22px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 22px;
+}
+[data-screen='home'] .design-244 { gap: 12px; }
+[data-screen='home'] .design-245,
+[data-screen='home'] .design-246,
+[data-screen='home'] .design-249,
+[data-screen='home'] .design-250 { height: 27px; }
+[data-screen='home'] .home-event-list { gap: 12px; }
+[data-screen='home'] [data-name='가족 알림'] { gap: 10px; }
+[data-screen='home'] .design-246,
+[data-screen='home'] .design-250 { color: #000; font-size: 20px; line-height: 27px; }
+[data-screen='home'] .design-209 {
+  height: 70px;
+  gap: 10px;
+  padding: 12px;
+  border: 0;
+  box-shadow: 0 4px 8px #0000000f;
+}
+[data-screen='home'] .design-210 { width: 40px; height: 40px; border-radius: 12px; }
+[data-screen='home'] .design-211 { gap: 2px; }
+[data-screen='home'] .design-212 { height: 22px; color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='home'] .design-213 { height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='home'] .design-252 {
+  height: 68px;
+  min-height: 68px;
+  gap: 10px;
+  padding: 12px;
+  border: 0;
+  box-shadow: 0 4px 8px #0000000f;
+}
+[data-screen='home'] .design-252 [data-name='text'] > p:first-child { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='home'] .design-252 [data-name='text'] > p:nth-child(2) { font-size: 14px; line-height: 20px; }
+[data-screen='home'] .design-252 [data-name='avatar']:first-child { background: #ffb6a7; }
+[data-screen='home'] .design-252 [data-name='avatar']:nth-child(2) { background: #ffd9a0; }
+[data-screen='home'] .design-252 [data-name='avatar'] p { color: #fff; font-size: 14px; line-height: 20px; }
+[data-screen='home'] .design-255 { height: 36px; }
+[data-screen='home'] .design-255 > p { font-size: 14px; line-height: 20px; }
+[data-screen='home'] [data-name='avatar'] > p,
+[data-screen='home'] .design-255 > p,
+[data-screen='home'] .design-242 > p,
+[data-screen='home-empty'] .design-242 > p { text-align: center; }
+
+/* Updated shared Figma language across every legacy screen. */
+.app-viewport > .design-1 { color: #000; }
+.app-viewport > .design-1 [data-name='Content'],
+.app-viewport > .design-1 [data-name='content'] { background: transparent; }
+.app-viewport > .design-1 [data-name='Header'] > p { color: #000; font-size: 22px; line-height: 28px; }
+.app-viewport > .design-1 [data-name='뒤로 버튼'] { width: 40px; height: 40px; flex: 0 0 40px; }
+.app-viewport > .design-1 [data-name='Button (앱 화면)'] {
+  height: 50px;
+  min-height: 50px;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.app-viewport > .design-1 [data-name='Button (앱 화면)'] > p { font-size: 16px; line-height: 22px; }
+.app-viewport > .design-1 [data-name='Chip (앱 화면)'] { height: 40px; min-height: 0; border-radius: 999px; }
+.app-viewport > .design-1 [data-name='Chip (앱 화면)'] > p { font-size: 15px; line-height: 23px; }
+.app-viewport > .design-1 [data-name^='field/'] { gap: 8px; }
+.app-viewport > .design-1 [data-name^='field/'] > p:first-child { color: #65706c; font-size: 14px; line-height: 20px; }
+.app-viewport > .design-1 [data-name^='field/'] > p:first-child { height: 20px; }
+.app-viewport > .design-1 [data-name^='field/'] [data-name='input'] {
+  height: 52px;
+  border: 1.5px solid #e1e6e4;
+  border-radius: 16px;
+  background: #fff;
+  padding-inline: 14px;
+}
+.app-viewport > .design-1 [data-name='Home Indicator'] {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 100px;
+  background: #000;
+  z-index: 5;
+}
+
+/* Community, post and compose. */
+[data-screen='community'] .design-127 { gap: 10px; padding-top: 8px; }
+[data-screen='community'] .design-128 { gap: 10px; }
+[data-screen='community'] .design-129 { color: #000; font-size: 22px; line-height: 28px; }
+[data-screen='community'] .design-130 { width: 44px; height: 44px; border-radius: 22px; }
+[data-screen='community'] .design-131 { column-gap: 6px; }
+[data-screen='community'] .design-132,
+[data-screen='community'] .design-134 { height: 36px; }
+[data-screen='community'] .design-133,
+[data-screen='community'] .design-134 > p { font-size: 15px; line-height: 23px; }
+[data-screen='community'] .design-135 { bottom: 124px; height: 49px; gap: 6px; padding-inline: 14px 16px; }
+[data-screen='community'] .design-136 { font-size: 16px; line-height: 22px; font-weight: 700; }
+[data-screen='community'] .design-137 { gap: 10px; height: 712px; }
+[data-screen='community'] .design-138 { gap: 8px; padding: 14px; border: 0; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='community'] .design-141 { font-size: 14px; line-height: 20px; }
+[data-screen='community'] .design-142,
+[data-screen='community'] .design-146 { font-size: 14px; line-height: 20px; }
+[data-screen='community'] .design-143 { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='community'] .design-144 { gap: 4px; height: 24px; }
+
+[data-screen='post'] [data-name='게시글'] { padding: 16px; border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='post'] [data-name='comment'] { gap: 6px; padding: 12px 14px; border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='post'] [data-name='댓글 목록'] { gap: 10px; }
+[data-screen='write-post'] [data-name='textarea'] { height: 220px; border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='write-post'] [data-name='익명 닉네임'] { background: #e1f0dc; border: 1px solid #cce3c4; border-radius: 16px; }
+
+/* Calendar and schedule forms. */
+[data-screen='calendar'] .design-187 { gap: 24px; padding-top: 10px; }
+[data-screen='calendar'] .design-188 { height: 28px; justify-content: center; padding-inline: 0; }
+[data-screen='calendar'] .design-188 > p { flex: none; width: auto; height: 28px; text-align: center; }
+.calendar-header-today { position: absolute; top: -2px; right: 0; height: 32px; padding: 0 14px; border-radius: 999px; background: #e1f0dc; color: #000; font-size: 14px; font-weight: 500; cursor: pointer; }
+[data-screen='calendar'] .design-191 { gap: 14px; height: 758px; }
+[data-screen='calendar'] .design-192 { padding: 16px 12px 12px; border: 0; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='calendar'] .design-194 { color: #000; font-size: 20px; line-height: 27px; }
+[data-screen='calendar'] [data-name='calendar-day'] .design-190 { color: #000; }
+[data-screen='calendar'] .design-195 > :first-child [data-name='calendar-day'] .design-190,
+[data-screen='calendar'] .design-195 > :last-child [data-name='calendar-day'] .design-190 { color: #4ba637; }
+[data-screen='calendar'] .design-202 .design-73 { color: #fff; }
+[data-screen='calendar'] [data-name='선택일 헤더'] > p:first-child { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='calendar'] [data-name='event-card'],
+[data-screen='calendar'] [data-name='EventItem'] { border: 0; box-shadow: 0 4px 8px #0000000f; }
+[data-screen='calendar'] .design-209 { height: 70px; gap: 10px; padding: 12px; border: 0; box-shadow: 0 4px 8px #0000000f; }
+[data-screen='calendar'] .design-210 { width: 40px; height: 40px; border-radius: 12px; }
+[data-screen='calendar'] .design-211 { gap: 2px; }
+[data-screen='calendar'] .design-212 { height: 22px; color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='calendar'] .design-213 { height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='calendar'] .calendar-event-list { gap: 10px; }
+[data-screen='calendar'] .design-218 { bottom: 123px; height: 50px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='calendar'] .design-219 { bottom: 123px; height: 50px; width: 60px; }
+[data-screen='add-event'] [data-name='Content'] { gap: 18px; padding-top: 10px; }
+[data-screen='add-event'] [data-name='field/제목'] [data-name='input'],
+[data-screen='add-event'] [data-name='field/날짜'] [data-name='input'],
+[data-screen='add-event'] [data-name='field/시간'] [data-name='input'] { height: 49px; border-width: 1px; padding-inline: 12px; }
+[data-screen='add-event'] [data-name='알림 설정'] { padding: 12px; border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='add-event'] [data-name='알림 설정'] { height: 70px; }
+[data-screen='add-event'] [data-name='알림 설정'] p:first-child { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='add-event'] [data-name='알림 설정'] p:nth-child(2) { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='add-event'] [data-name='Header'] [data-name='Rectangle'] { background: transparent; }
+[data-screen='add-event'] [data-name='icon/x'] img { filter: brightness(0); }
+[data-screen='add-event'] [data-name='field/반복'] [data-name='Chip (앱 화면)'] { height: 40px; }
+
+/* Notifications and family. */
+[data-screen='notifications'] [data-name='Content'] { gap: 14px; padding-top: 8px; }
+[data-screen='notifications'] [data-name='list'] { gap: 10px; }
+[data-screen='notifications'] [data-name='알림'] { gap: 10px; padding: 12px; border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='notifications'] .design-225,
+[data-screen='notifications'] .design-35,
+[data-screen='notifications'] .design-40 { color: #111; }
+[data-screen='notifications'] .design-226 { color: #88958d; }
+[data-screen='notifications'] .notification-icon { border-radius: 14px; }
+[data-screen='notifications'] .notification-icon--medicine { background: #f04438; }
+[data-screen='notifications'] .notification-icon--hospital { background: #ffbf00; }
+[data-screen='notifications'] .notification-icon--family { background: #ffd49a; }
+[data-screen='notifications'] .notification-icon img { filter: brightness(0) invert(1); }
+[data-screen='notifications'] .notification-icon .design-55 { color: #fff; }
+[data-screen='notifications'] .design-229 { background: #f05c3e; }
+[data-screen='family-codes'] [data-name='code-card'],
+[data-screen='family-setup'] [data-name='code-card'] { padding: 16px; gap: 10px; border: 1px solid #cce3c4; border-radius: 24px; background: #e1f0dc; }
+[data-screen='family-codes'] [data-name='연결된 가족'],
+[data-screen='family-codes'] [data-name='공유 범위'] { border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='care-registration'] [data-name='온이 안내'],
+[data-screen='family-setup'] [data-name='온이 안내'] { padding: 12px; border: 1px solid #cce3c4; background: #e1f0dc; }
+
+/* Functional AI screens use separate components from the original Figma export. */
+.oni-workspace { background: #f5f6f5; color: #000; }
+.oni-workspace .oni-nav { height: 100px; padding: 8px 8px 42px; border: 0; border-radius: 30px 30px 0 0; box-shadow: 0 -2px 10px #0000001a; }
+.oni-workspace .oni-nav button { font-size: 14px; line-height: 24px; }
+.oni-workspace .oni-header { padding: 4px 20px 10px; }
+.oni-workspace .oni-header h1 { font-size: 22px; line-height: 28px; color: #000; }
+.oni-workspace .oni-mode-card,
+.oni-workspace .oni-history-card { background: #fff; border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+.oni-workspace .oni-bubble { padding: 10px 12px; border-radius: 2px 20px 20px 20px; background: #fff; border: 1px solid #e1e6e4; }
+.oni-workspace .oni-message.is-user .oni-bubble { background: #4ba637; border: 0; border-radius: 20px 20px 2px 20px; }
+.oni-workspace .oni-composer { background: #f5f6f5; border: 0; padding: 8px 20px 10px; }
+.oni-workspace .oni-compose-row { background: #fff; border: 1px solid #e1e6e4; border-radius: 26px; }
+.oni-workspace .oni-compose-actions .oni-send,
+.oni-workspace .oni-primary { background: #4ba637; }
+
+/* Settings, resources and account screens. */
+[data-screen='settings'] [data-name='Content'] { gap: 10px; padding-top: 8px; }
+[data-screen='settings'] [data-name='Scroll'] { gap: 10px; }
+[data-screen='settings'] [data-name='프로필'] { padding: 14px; border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='settings'] [data-name='프로필'] [data-name='avatar'] { background: #7fcdae; }
+[data-screen='settings'] [data-name='Scroll'] > p { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='settings'] [data-name='row'] [data-name='text'] > p:first-child,
+[data-screen='settings'] [data-name='프로필'] [data-name='text'] > p:first-child { font-size: 16px; line-height: 22px; }
+[data-screen='settings'] [data-name='row'] [data-name='text'] > p:nth-child(2),
+[data-screen='settings'] [data-name='프로필'] [data-name='text'] > p:nth-child(2) { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='settings'] [data-name='도움 받기'] > [data-name='row'],
+[data-screen='settings'] [data-name='돌봄'] > [data-name='row'] { padding: 12px 14px; border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='settings'] [data-name='알림 설정'] { border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='hospitals'] [data-name='병원 카드'],
+[data-screen='policies'] [data-name='정책 카드'],
+[data-screen='emergency'] [data-name='row'] { border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; background: #fff; }
+[data-screen='hospitals'] [data-name='검색'] { border-radius: 16px; }
+[data-screen='policies'] [data-name='온이 안내'],
+[data-screen='emergency'] [data-name='온이 안내'],
+[data-screen='forgot-password'] [data-name='온이 안내'],
+[data-screen='verify'] [data-name='온이 안내'] { background: #e1f0dc; border: 1px solid #cce3c4; border-radius: 20px; }
+[data-screen='login'] [data-name='Content'],
+[data-screen='signup'] [data-name='Content'],
+[data-screen='verify'] [data-name='Content'],
+[data-screen='forgot-password'] [data-name='Content'],
+[data-screen='signup-complete'] [data-name='Content'] { padding-inline: 20px; }
+[data-screen='login'] [data-name='Content'] { gap: 14px; padding-top: 8px; padding-bottom: 24px; }
+[data-screen='login'] [data-name='logo-badge'] { width: 88px; height: 88px; border-radius: 28px; background: #e1f0dc; }
+[data-screen='login'] [data-name='field/이메일'] [data-name='input'],
+[data-screen='login'] [data-name='field/비밀번호'] [data-name='input'] { height: 52px; }
+[data-screen='login'] [data-name='구글 로그인'] { height: 49px; border-radius: 16px; background: #fff; border: 1.5px solid #e1e6e4; }
+[data-screen='settings'] [data-name='Content'] > p:first-child,
+[data-screen='signup'] [data-name='Content'] > [data-name='Header'] p,
+[data-screen='verify'] [data-name='제목'] > p:first-child { color: #000; }
+[data-screen='login'] [data-name='제목'] > p:first-child { color: #4ba637; font-size: 22px; line-height: 28px; }
+[data-screen='login'] [data-name='제목'] { height: 80px; }
+[data-screen='login'] [data-name='제목'] > p:first-child { height: 28px; }
+[data-screen='login'] [data-name='제목'] > div { height: 46px; font-size: 16px; }
+[data-screen='login'] [data-name='제목'] > div p { line-height: 23px; }
+[data-screen='login'] [data-name^='field/'] > p:first-child { height: 20px; }
+[data-screen='login'] [data-name='input'] .design-input { font-size: 16px; line-height: 23px; }
+[data-screen='login'] [data-name='input'] .design-input::placeholder { color: #9da6a2; }
+[data-screen='settings'] [data-name='row'] [data-name='text'] > p:first-child,
+[data-screen='settings'] [data-name='프로필'] [data-name='text'] > p:first-child,
+[data-screen='home'] [data-name='오늘의 일정'] [data-name='EventItem'] p:first-child,
+[data-screen='calendar'] [data-name='일정 목록'] [data-name='EventItem'] p:first-child { color: #000; }
+
+/* Secondary calendar, chat and confirmation states. */
+[data-screen='family-calendar'] [data-name='월간 캘린더'],
+[data-screen='event-voice'] [data-name='월간 캘린더'] { border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='event-detail'] [data-name='정보'],
+[data-screen='delete-event'] [data-name='정보'] { border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='delete-event'] [data-name='삭제 확인 창'],
+[data-screen='event-voice'] [data-name='음성 일정 시트'],
+[data-screen='chat-voice'] [data-name='음성 입력 시트'] { border-radius: 32px 32px 0 0; background: #fff; }
+[data-screen='chat-modes'] [data-name='모드 카드'],
+[data-screen='write-mode'] [data-name='모드 카드'],
+[data-screen='chat-history'] [data-name='대화 카드'] { border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; background: #fff; }
+[data-screen='chat-crisis'] [data-name='위기 안내 카드'] { border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='chat-voice'] [data-name='bubble'],
+[data-screen='chat-crisis'] [data-name='bubble'] { border-radius: 20px; }
+[data-screen='post'] [data-name='입력창'],
+[data-screen='empathy-post'] [data-name='입력창'] { background: #fff; border: 1px solid #e1e6e4; border-radius: 26px; }
+
+/* Live chat retains its server integration while following the updated chat frame. */
+[data-screen='chat'] .design-151 { gap: 10px; padding-top: 4px; padding-bottom: 169px; }
+[data-screen='chat'] .design-152 { gap: 10px; }
+[data-screen='chat'] .design-157 { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='chat'] .design-158 { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='chat'] .design-159 { bottom: 110px; gap: 8px; height: 44px; }
+[data-screen='chat'] .design-159.oni-composer { padding: 0; border: 0; background: transparent; }
+[data-screen='chat'] .design-159 .design-90 { height: 43px; border-radius: 26px; background: #fff; border: 1px solid #e1e6e4; }
+[data-screen='chat'] .design-159 .design-input { font-size: 15px; line-height: 22px; }
+[data-screen='chat'] .design-159 .design-93 { width: 44px; height: 44px; border-radius: 22px; background: #4ba637; }
+[data-screen='chat'] .design-161 { gap: 12px; height: 723px; }
+[data-screen='chat'] .oni-messages { box-sizing: border-box; padding-left: 0; padding-right: 20px; }
+[data-screen='chat'] .design-162 .oni-bubble { box-sizing: border-box; flex-shrink: 1; min-width: 0; max-width: calc(100% - 48px); }
+[data-screen='chat'] .design-166 .oni-bubble { box-sizing: border-box; min-width: 0; max-width: 100%; }
+[data-screen='chat'] .design-163 { width: 40px; height: 40px; padding: 5px; border-radius: 20px; background: #e1f0dc; }
+[data-screen='chat'] .design-164,
+[data-screen='chat'] .design-167 { padding: 10px 12px; }
+[data-screen='chat'] .oni-bubble { font-size: 16px; line-height: 24px; }
+[data-screen='chat'] .oni-suggestions button { border: 1.5px solid #e1e6e4; border-radius: 999px; background: #fff; font-size: 14px; }
