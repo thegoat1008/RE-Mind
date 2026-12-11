@@ -1,7 +1,9 @@
 /** @jsxRuntime classic */
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../designRuntime.jsx'
+import { useContext } from 'react'
+import { h, Fragment, DesignContext } from '../designRuntime.jsx'
+import { localDate } from '../calendarData.js'
 
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
 const imgNetworkSignalDark = `/assets/figma-v2/4c652.svg`;
@@ -28,6 +30,7 @@ const imgGroup4 = `/assets/figma-v2/acaf5.svg`;
 const imgGroup5 = `/assets/figma-v2/a95ec.svg`;
 const imgGroup6 = `/assets/figma-v2/07ec0.svg`;
 export default function Component08() {
+  const app = useContext(DesignContext)
   return <div className="design-1" data-node-id="179:6453" data-name="08 캘린더">
       <div className="design-126" data-node-id="179:6454" data-name="iPhone 16 & 17 Pro - 2">
         <div className="design-3" data-node-id="I179:6454;486:2224" data-name="Status">
@@ -66,6 +69,7 @@ export default function Component08() {
           <p className="design-129" data-node-id="179:6457">
             돌봄 캘린더
           </p>
+          <button type="button" className="calendar-header-today" onClick={() => app.selectDate(localDate())}>오늘</button>
         </div>
         <div className="design-191" data-node-id="220:5998" data-name="Scroll">
           <div className="design-192" data-node-id="220:5999" data-name="월간 캘린더">

@@ -7,6 +7,7 @@ import './design.css'
 import './designPrecision.css'
 import { CommunityContext, communityScreens, useCommunity } from './community/useCommunity.js'
 import './community/bindings.css'
+import './designRefresh.css'
 
 const modules = import.meta.glob('./screens/*.jsx', { eager: true })
 const screenNames = new Set(manifest.map((screen) => screen.key))
@@ -43,6 +44,7 @@ function useLocalState(key, fallback) {
 }
 
 export default function App() {
+  const [previewScale, setPreviewScale] = useState(() => Math.min(1, window.innerHeight / 874))
   const [route, setRoute] = useState(() => window.location.hash)
   const screen = currentScreen(route)
   const showLegacyChat = legacyDemo && legacyScreens.has(screen)
@@ -64,6 +66,11 @@ export default function App() {
     const update = () => setRoute(window.location.hash)
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
+  }, [])
+  useEffect(() => {
+    const resize = () => setPreviewScale(Math.min(1, window.innerHeight / 874))
+    window.addEventListener('resize', resize)
+    return () => window.removeEventListener('resize', resize)
   }, [])
   useEffect(() => {
     document.title = `RE:MIND · ${manifest.find((item) => item.key === screen).name.replace(/^\S+ /, '')}`
@@ -254,7 +261,7 @@ export default function App() {
   return (
     <DesignContext.Provider value={context}>
       <CommunityContext.Provider value={community}>
-      <main className="desktop-stage">
+      <main className="desktop-stage" style={{ '--preview-scale': previewScale, '--preview-offset': `${(previewScale - 1) * 437}px` }}>
         <div className="app-viewport" data-screen={screen} data-community-live={communityScreens.has(screen)} key={showLegacyChat ? 'legacy-chat' : route}>
           {showLegacyChat ? <AiWorkspace screen={screen} go={go} /> : <Screen />}
           {toast && <div className="app-toast" role="status">{toast}</div>}

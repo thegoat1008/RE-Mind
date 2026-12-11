@@ -78,7 +78,6 @@ function CalendarMonth({ children, ...props }) {
       <button {...headerParts[0].props} type="button" aria-label="이전 달" data-interactive="true" onClick={() => move(-1)} />
       <div className="calendar-month-center">
         <p {...headerParts[1].props}>{year}년 {month}월</p>
-        {app.screen === 'calendar' && <button type="button" className="calendar-today-chip" onClick={() => app.activate({ name: 'Chip (앱 화면)', label: '오늘' })}>오늘</button>}
       </div>
       <button {...headerParts[2].props} type="button" aria-label="다음 달" data-interactive="true" onClick={() => move(1)} />
     </div>
