@@ -13,3 +13,4 @@
 .oni-sources li + li { margin-top: 8px; }
 .oni-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
 .oni-suggestions button { border: 1px solid #d5e0d1; border-radius: 24px; padding: 8px 12px; font-size: 15px; }
+.chat-design-preview-label { width: 100%; color: #65706c; font-size: 13px; text-align: center; }

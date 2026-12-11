@@ -1,7 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../designRuntime.jsx'
+import { useContext } from 'react'
+import { h, Fragment, DesignContext } from '../designRuntime.jsx'
 
 const imgCharacter = `/assets/figma-v2/efa7a.svg`;
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
@@ -27,6 +28,7 @@ function Character({ className }) {
     </div>;
 }
 export default function Component071() {
+  const { notificationsRead } = useContext(DesignContext)
   return <div className="design-1" data-node-id="179:6714" data-name="07-1 홈">
       <div className="design-126" data-node-id="179:6715" data-name="Status Bar">
         <div className="design-3" data-node-id="I179:6715;486:2224" data-name="Status">
@@ -70,7 +72,7 @@ export default function Component071() {
               오늘도 저와 함께해요
             </p>
           </div>
-          <a className="design-235" data-node-id="179:6721" data-name="Notification">
+          <a className={`design-235 home-notification${notificationsRead ? '' : ' has-unread'}`} data-node-id="179:6721" data-name="Notification" aria-label="알림">
             <div className="design-61" data-node-id="220:6474" data-name="bell">
               <img alt="" className="design-5" src={imgBell} />
             </div>

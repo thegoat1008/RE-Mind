@@ -68,7 +68,7 @@ export default function Component072() {
         </p>
         <div className="design-36" data-node-id="179:6681" data-name="list">
           <div className="design-227" data-node-id="179:6682" data-name="알림">
-            <div className="design-210" data-node-id="179:6683" data-name="Frame">
+            <div className="design-210 notification-icon notification-icon--medicine" data-node-id="179:6683" data-name="Frame">
               <div className="design-61" data-node-id="189:10266" data-name="pill">
                 <img alt="" className="design-5" src={imgPill} />
               </div>
@@ -84,7 +84,7 @@ export default function Component072() {
             {!notificationsRead && <div className="design-229" data-node-id="179:6689" data-name="unread" />}
           </div>
           <div className="design-227" data-node-id="179:6690" data-name="알림">
-            <div className="design-210" data-node-id="179:6691" data-name="Frame">
+            <div className="design-210 notification-icon notification-icon--hospital" data-node-id="179:6691" data-name="Frame">
               <div className="design-61" data-node-id="179:6692" data-name="plus">
                 <img alt="" className="design-5" src={imgPlus} />
               </div>
@@ -105,7 +105,7 @@ export default function Component072() {
         </p>
         <div className="design-36" data-node-id="179:6699" data-name="list">
           <div className="design-227" data-node-id="179:6700" data-name="알림">
-            <div className="design-210" data-node-id="179:6701" data-name="Frame">
+            <div className="design-210 notification-icon notification-icon--family" data-node-id="179:6701" data-name="Frame">
               <p className="design-55" data-node-id="186:10135">
                 이
               </p>
@@ -120,7 +120,7 @@ export default function Component072() {
             </div>
           </div>
           <div className="design-227" data-node-id="179:6707" data-name="알림">
-            <div className="design-210" data-node-id="179:6708" data-name="Frame">
+            <div className="design-210 notification-icon notification-icon--medicine" data-node-id="179:6708" data-name="Frame">
               <div className="design-61" data-node-id="179:6709" data-name="pill">
                 <img alt="" className="design-5" src={imgPill} />
               </div>

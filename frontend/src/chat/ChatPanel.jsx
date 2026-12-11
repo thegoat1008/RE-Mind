@@ -3,6 +3,12 @@ import { createRequestId, loadConversation, sendChat } from './chatApi.js'
 import { useDictation } from './useDictation.js'
 import './chat.css'
 
+const designMessages = [
+  { role: 'assistant', text: '보호자님, 오늘은 어떤 일이 있었나요?' },
+  { role: 'user', text: '어머니가 밤마다 자주 깨셔서 걱정돼요.' },
+  { role: 'assistant', text: '밤마다 깨시면 보호자님도 많이 지치셨겠어요. 최근 낮잠이나 저녁 활동에 변화가 있었나요?' },
+]
+
 function SourceList({ sources = [] }) {
   if (!sources.length) return null
   return <details className="oni-sources" open>
@@ -29,6 +35,7 @@ function Bubble({ role, text, sources }) {
 }
 
 export default function ChatPanel() {
+  const designPreview = new URLSearchParams(window.location.hash.split('?')[1] || '').get('preview') === 'design'
   const [messages, setMessages] = useState([])
   const [draft, setDraft] = useState('')
   const [kind, setKind] = useState('TEXT')
@@ -47,6 +54,12 @@ export default function ChatPanel() {
   })
 
   useEffect(() => {
+    if (designPreview) {
+      setMessages(designMessages)
+      setHistoryState('ready')
+      setError('')
+      return
+    }
     const controller = new AbortController()
     setHistoryState('loading')
     setError('')
@@ -72,6 +85,12 @@ export default function ChatPanel() {
     event.preventDefault()
     const message = draft.trim()
     if (!message || sendingLock.current || voice.listening || historyState !== 'ready') return
+    if (designPreview) {
+      setMessages(previous => [...previous, { role: 'user', text: message },
+        { role: 'assistant', text: '디자인 미리보기예요. 실제 온이의 답변은 서버에 연결하면 표시돼요.' }])
+      setDraft('')
+      return
+    }
     const question = pending?.message === message && pending.inputKind === kind
       ? pending
       : { message, inputKind: kind, requestId: createRequestId() }
@@ -111,6 +130,7 @@ export default function ChatPanel() {
       </button>
     </form>
     <div className="design-161 oni-messages" ref={list} role="log" aria-label="온이와의 대화" aria-live="polite">
+      {designPreview && <p className="chat-design-preview-label">디자인 미리보기 · 예시 대화</p>}
       {historyState === 'loading' && <p>대화를 불러오고 있어요…</p>}
       {historyState === 'ready' && !messages.length && <Bubble role="assistant" text="보호자님, 오늘은 어떤 일이 있었나요?" />}
       {messages.map((turn, index) => <Bubble key={index} {...turn} />)}
