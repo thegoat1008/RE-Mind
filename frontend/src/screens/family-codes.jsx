@@ -12,6 +12,7 @@ const img941 = `/assets/figma-v2/a1382.svg`;
 const imgIconChevL = `/assets/figma-v2/905bb.svg`;
 const imgGroup = `/assets/figma-v2/d29d6.svg`;
 const imgGroup1 = `/assets/figma-v2/31c73.svg`;
+const imgLock = `/assets/figma-v2/8cb8b.svg`;
 const imgToggle = `/assets/figma-v2/463bf.svg`;
 export default function Component111() {
   return <div className="design-1" data-node-id="179:6078" data-name="11-1 가족 코드 관리">
@@ -91,6 +92,10 @@ export default function Component111() {
                   공유
                 </p>
               </div>
+            </div>
+            <div className="family-code-privacy" data-name="코드 안내">
+              <img alt="" src={imgLock} />
+              <p>코드를 입력한 가족은 일정만 볼 수 있어요.<br />대화 내용은 보이지 않아요.</p>
             </div>
           </div>
         </div>
