@@ -32,7 +32,7 @@ function AddedEventCard({ event }) {
     onClick={() => app.activate({ name: 'event-card', eventId: event.id })}
     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.activate({ name: 'event-card', eventId: event.id }) } }}>
     <div className="design-209">
-      <div className="design-210"><div className="design-61"><img alt="" className="design-5" src="/assets/figma-v2/89fb2.svg" /></div></div>
+      <div className="design-210 calendar-custom-pill"><div className="design-61"><img alt="" className="design-5" src="/assets/figma-v2/pill-white-calendar.svg" /></div></div>
       <div className="design-211"><p className="design-212 event-title">{event.title}</p><p className="design-213">{formatTime(event.time)} · {completed ? '완료' : '예정'}</p></div>
       <button type="button" className={completed ? 'design-214' : 'design-215'} data-name="check"
         role="checkbox" aria-label={`${event.title} 완료`} aria-checked={completed}
@@ -115,6 +115,14 @@ function EventDetailText({ field, children, ...props }) {
   let value = children
   if (event) value = field === 'date' ? formatDate(app.selectedDate) : field === 'time' ? formatTime(event.time) : event[field]
   return <p {...props}>{value}</p>
+}
+
+function DeleteEventDescription(props) {
+  const { selectedEvent } = useContext(DesignContext)
+  return <div {...props}>
+    <p>“{selectedEvent?.title || '저녁 약 복용'}”이 캘린더에서</p>
+    <p>사라져요.</p>
+  </div>
 }
 
 function textOf(node) {
@@ -247,6 +255,7 @@ export function h(type, props, ...children) {
   if (['220:6189', '196:5666'].includes(nodeId)) return React.createElement(CalendarText, props, ...children)
   if (['220:6190', '196:5667'].includes(nodeId)) return React.createElement(CalendarText, { ...props, count: true }, ...children)
   if (detailNodes[nodeId]) return React.createElement(EventDetailText, { ...props, field: detailNodes[nodeId] }, ...children)
+  if (nodeId === '179:7795') return React.createElement(DeleteEventDescription, props)
   if (name.startsWith('code/')) return React.createElement(CodeSlot, props, ...children)
   if (name === 'input' || name === 'textarea' || name === '검색') {
     return React.createElement(InputSlot, props, ...children)

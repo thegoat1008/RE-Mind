@@ -193,6 +193,10 @@
 [data-screen='calendar'] .design-195 > :last-child [data-name='calendar-day'] .design-190 { color: #4ba637; }
 [data-screen='calendar'] .design-202 .design-73 { color: #fff; }
 [data-screen='calendar'] [data-name='선택일 헤더'] > p:first-child { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='calendar'] [data-name='선택일 헤더'] > p:last-child { color: #65706c; font-size: 15px; line-height: 23px; font-weight: 400; }
+.calendar-custom-pill,
+[data-screen='calendar'] [data-node-id='220:6194'] { background: #ea4335; }
+[data-screen='calendar'] [data-node-id='220:6194'] img { filter: none; }
 [data-screen='calendar'] [data-name='event-card'],
 [data-screen='calendar'] [data-name='EventItem'] { border: 0; box-shadow: 0 4px 8px #0000000f; }
 [data-screen='calendar'] .design-209 { height: 70px; gap: 10px; padding: 12px; border: 0; box-shadow: 0 4px 8px #0000000f; }
@@ -304,7 +308,6 @@
 [data-screen='event-voice'] [data-name='월간 캘린더'] { border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
 [data-screen='event-detail'] [data-name='정보'],
 [data-screen='delete-event'] [data-name='정보'] { border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
-[data-screen='delete-event'] [data-name='삭제 확인 창'],
 [data-screen='event-voice'] [data-name='음성 일정 시트'],
 [data-screen='chat-voice'] [data-name='음성 입력 시트'] { border-radius: 32px 32px 0 0; background: #fff; }
 [data-screen='chat-modes'] [data-name='모드 카드'],
@@ -335,3 +338,210 @@
 [data-screen='chat'] .design-167 { padding: 10px 12px; }
 [data-screen='chat'] .oni-bubble { font-size: 16px; line-height: 24px; }
 [data-screen='chat'] .oni-suggestions button { border: 1.5px solid #e1e6e4; border-radius: 999px; background: #fff; font-size: 14px; }
+
+
+/* Updated Figma event detail and delete confirmation screens. */
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-401 {
+  gap: 18px;
+  padding: 8px 20px 34px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-16 { gap: 6px; min-height: 40px; }
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-17 { width: 40px; height: 40px; }
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-19 {
+  width: auto;
+  height: auto;
+  color: #000;
+  font-size: 20px;
+  line-height: 27px;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-402 {
+  gap: 12px;
+  padding: 16px;
+  overflow: visible;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px #0000000f;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-353 {
+  width: 56px;
+  height: 56px;
+  background: #ea4335;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-129 {
+  width: auto;
+  height: auto;
+  color: #000;
+  font-size: 22px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-403 { padding: 0 16px; }
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-404 {
+  gap: 10px;
+  padding: 16px 0;
+  overflow: visible;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-404 > p {
+  width: auto;
+  height: auto;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-405 {
+  font-size: 14px;
+  line-height: 20px;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-122 {
+  min-width: 0;
+  max-width: 65%;
+  color: #000;
+  font-size: 16px;
+  line-height: 22px;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) [data-name='spacer'] {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-124,
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-46,
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-284 {
+  width: 100%;
+  height: 50px;
+  border-radius: 16px;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-125,
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-47,
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-281 {
+  color: #000;
+  font-size: 16px;
+  line-height: 22px;
+}
+:is([data-screen='event-detail'], [data-screen='delete-event']) .design-124 .design-125,
+[data-screen='delete-event'] .design-375 .design-125 { color: #fff; }
+
+[data-screen='delete-event'] .design-407 {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #00000066;
+}
+[data-screen='delete-event'] .design-408 {
+  left: 36px;
+  top: 317px;
+  width: 330px;
+  gap: 10px;
+  padding: 22px 20px 20px;
+  border-radius: 28px;
+  background: #fff;
+}
+[data-screen='delete-event'] .design-409 {
+  width: 100%;
+  height: auto;
+  color: #000;
+  font-size: 20px;
+  line-height: 27px;
+}
+[data-screen='delete-event'] .design-289 {
+  width: 100%;
+  height: auto;
+  color: #65706c;
+  font-size: 16px;
+  line-height: 23px;
+}
+[data-screen='delete-event'] .design-289 p { line-height: 23px; }
+[data-screen='delete-event'] .design-410 { gap: 10px; }
+[data-screen='delete-event'] .design-374,
+[data-screen='delete-event'] .design-375 {
+  width: auto;
+  height: 50px;
+  border-radius: 16px;
+}
+[data-screen='delete-event'] .design-374 .design-47,
+[data-screen='delete-event'] .design-375 .design-125 { font-size: 16px; line-height: 22px; }
+
+
+/* Prevent browser auto-scrolling the scaled preview when opening the dialog. */
+.desktop-stage:has([data-screen='event-detail']),
+.desktop-stage:has([data-screen='delete-event']) { overflow: clip; }
+
+:is([data-screen='event-detail'], [data-screen='delete-event']) > .design-1::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 3;
+  width: 134px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+
+
+/* Keep the my-family-code card consistent in setup and management. */
+:is([data-screen='family-codes'], [data-screen='family-setup']) [data-name='code-card'] .design-23 {
+  width: auto;
+  height: auto;
+  color: #000;
+}
+:is([data-screen='family-codes'], [data-screen='family-setup']) [data-name='code-card'] .design-extra-1 {
+  height: 40px;
+  border-radius: 16px;
+}
+:is([data-screen='family-codes'], [data-screen='family-setup']) [data-name='code-card'] .design-29 {
+  width: auto;
+  height: auto;
+  color: #000;
+  font-size: 14px;
+  line-height: 20px;
+}
+[data-screen='family-codes'] .family-code-privacy,
+[data-screen='family-setup'] [data-name='code-card'] [data-name='안내'] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: #000;
+}
+[data-screen='family-codes'] .family-code-privacy img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  filter: brightness(0);
+}
+[data-screen='family-codes'] .family-code-privacy p,
+[data-screen='family-setup'] [data-name='code-card'] .design-277 {
+  min-width: 0;
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+[data-screen='family-setup'] [data-name='code-card'] .design-277 {
+  width: auto;
+  height: auto;
+}
+[data-screen='family-setup'] [data-name='code-card'] .design-277 p { line-height: 20px; }
+[data-screen='family-setup'] [data-name='code-card'] [data-name='icon/lock'] img { filter: brightness(0); }
+
+
+/* Updated emergency guide. */
+[data-screen='emergency'] .design-15 { gap: 12px; padding: 8px 20px 32px; overflow-x: hidden; overflow-y: auto; }
+[data-screen='emergency'] .design-16 { min-height: 40px; gap: 6px; }
+[data-screen='emergency'] .design-17 { width: 40px; height: 40px; }
+[data-screen='emergency'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+.app-viewport[data-screen='emergency'] > .design-1 [data-name='Header'] > p { width: auto; height: auto; color: #000; font-size: 20px; line-height: 27px; }
+[data-screen='emergency'] .emergency-list { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+[data-screen='emergency'] .emergency-card { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 78px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='emergency'] .emergency-card-text { display: flex; flex: 1 1 auto; flex-direction: column; gap: 4px; min-width: 0; }
+[data-screen='emergency'] .emergency-card-title { color: #000; font-size: 16px; font-weight: 700; line-height: 22px; }
+[data-screen='emergency'] .emergency-card-details { color: #65706c; font-size: 14px; font-weight: 400; line-height: 20px; }
+[data-screen='emergency'] .emergency-call { display: flex; flex: 0 0 90px; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 16px; background: #e83e3e; color: #fff; font-size: 16px; font-weight: 700; line-height: 22px; cursor: pointer; }
+[data-screen='emergency'] .emergency-call img { width: 20px; height: 20px; }
+[data-screen='emergency'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
