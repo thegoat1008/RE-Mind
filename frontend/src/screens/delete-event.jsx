@@ -10,7 +10,7 @@ const imgBatteryDark = `/assets/figma-v2/9efe4.svg`;
 const imgTimeDarkBackgroundMask = `/assets/figma-v2/f965f.svg`;
 const img941 = `/assets/figma-v2/a1382.svg`;
 const imgIconChevL = `/assets/figma-v2/905bb.svg`;
-const imgPill = `/assets/figma-v2/67b88.svg`;
+const imgPill = `/assets/figma-v2/pill-white-calendar.svg`;
 export default function Component083() {
   return <div className="design-1" data-node-id="179:7758" data-name="08-3 일정 삭제 확인">
       <div className="design-2" data-node-id="179:7759" data-name="Status Bar">
