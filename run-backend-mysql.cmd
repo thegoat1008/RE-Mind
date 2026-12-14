@@ -7,6 +7,7 @@ for /f "usebackq delims=" %%d in (`powershell -NoProfile -Command "$r=$env:REMIN
 cd /d "%REMIND_ROOT%\backend"
 echo Starting the RE:MIND backend with local MySQL.
 echo Build folder: %REMIND_BUILD%
+echo Signup mail sender settings (this PC only): http://127.0.0.1:5180/mail-settings.html
 echo Leave this terminal open. Press Ctrl+C to stop.
 call "%REMIND_ROOT%\backend\gradlew.bat" --gradle-user-home "%REMIND_ROOT%\.gradle-user" bootRun "-PbuildDirOverride=%REMIND_BUILD%" --args="--spring.profiles.active=community-mysql"
 if errorlevel 1 (
