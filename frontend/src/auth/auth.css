@@ -1,0 +1,14 @@
+/* Signup consent box follows the app's consent state (the Figma box is always drawn checked). */
+.app-viewport[data-screen="signup"][data-privacy-agreed="false"] [data-name="개인정보 동의"] [data-name="check"] {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #b9c2be;
+}
+.app-viewport[data-screen="signup"][data-privacy-agreed="false"] [data-name="개인정보 동의"] [data-name="check"] > * {
+  visibility: hidden;
+}
+
+/* While a signup/login request is in flight, the primary button shows it is working. */
+.app-viewport[aria-busy="true"] [data-name="Button (앱 화면)"] {
+  opacity: 0.6;
+  pointer-events: none;
+}

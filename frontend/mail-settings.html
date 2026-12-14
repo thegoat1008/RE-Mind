@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>RE:MIND · 인증 메일 설정</title>
+    <link rel="stylesheet" href="/src/mailSettings/mailSettings.css" />
+  </head>
+  <body>
+    <main class="mail-page">
+      <h1>인증 메일 설정</h1>
+      <p class="lead">회원가입 인증 코드를 보낼 Gmail 계정을 넣어 주세요. 저장하면 서버를 다시 켜지 않아도 바로 적용돼요.</p>
+
+      <section class="card" aria-live="polite">
+        <h2>지금 상태</h2>
+        <p id="status" class="status">확인하는 중...</p>
+      </section>
+
+      <section class="card">
+        <h2>보내는 Gmail 계정</h2>
+        <form id="save-form" novalidate>
+          <label>Gmail 주소
+            <input id="username" type="email" autocomplete="username" placeholder="example@gmail.com" required />
+          </label>
+          <label>앱 비밀번호 (16자리)
+            <input id="password" type="password" autocomplete="new-password" placeholder="abcd efgh ijkl mnop" required />
+          </label>
+          <label>보내는 사람 주소 <span class="optional">(비우면 위 Gmail 주소)</span>
+            <input id="from" type="email" autocomplete="off" placeholder="비워 두어도 돼요" />
+          </label>
+          <button type="submit" id="save">확인하고 저장</button>
+        </form>
+        <details>
+          <summary>앱 비밀번호 만드는 법</summary>
+          <ol>
+            <li>보낼 Gmail 계정으로 로그인합니다.</li>
+            <li><a href="https://myaccount.google.com/security" target="_blank" rel="noreferrer">보안 설정</a>에서 2단계 인증을 켭니다.</li>
+            <li><a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">앱 비밀번호</a>에서 이름(예: RE-Mind)을 넣고 만듭니다.</li>
+            <li>나온 16자리를 위 칸에 붙여 넣습니다. 일반 Gmail 비밀번호는 쓸 수 없어요.</li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>시험 메일 보내기</h2>
+        <form id="test-form" novalidate>
+          <label>받을 주소
+            <input id="test-to" type="email" autocomplete="email" placeholder="me@example.com" required />
+          </label>
+          <button type="submit" id="test">시험 메일 보내기</button>
+        </form>
+      </section>
+
+      <button type="button" id="clear" class="danger">저장한 계정 지우기</button>
+      <p id="message" class="message" role="status"></p>
+      <p class="note">이 화면은 서버가 켜진 PC에서만 열려요. 저장한 앱 비밀번호는 다시 보여 주지 않아요.</p>
+    </main>
+    <script type="module" src="/src/mailSettings/main.js"></script>
+  </body>
+</html>
