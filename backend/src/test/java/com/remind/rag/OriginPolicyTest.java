@@ -67,6 +67,35 @@ class OriginPolicyTest {
             .isInstanceOf(UnsupportedOperationException.class);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"http://192.168.35.11:5180", "http://172.30.0.224:5180", "http://10.0.0.5:5173",
+        "http://172.16.0.1:5180", "http://172.31.255.255:5180", "http://127.0.0.1:5180", "http://localhost:5173"})
+    void privateNetworkOptionAcceptsAnyWifiAddressOnListedFrontendPorts(String origin) {
+        OriginPolicy policy = new OriginPolicy("", "5180,5173");
+        assertThatCode(() -> policy.check(request("http", "127.0.0.1", 8083, origin, "cross-site")))
+            .doesNotThrowAnyException();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"http://192.168.35.11:5174", "http://192.168.35.11", "https://192.168.35.11:5180",
+        "http://8.8.8.8:5180", "http://172.32.0.1:5180", "http://172.15.0.1:5180", "http://192.169.0.1:5180",
+        "http://10.evil.example:5180", "http://192.168.0.1.evil.example:5180", "http://010.0.0.1:5180",
+        "http://192.168.1:5180", "http://evil.example:5180"})
+    void privateNetworkOptionStillRejectsPublicHostsOtherPortsAndLookalikes(String origin) {
+        assertDenied(new OriginPolicy("", "5180,5173"), request("http", "127.0.0.1", 8083, origin, "cross-site"));
+    }
+
+    @Test void privateNetworkAddressesAreRejectedWhenOptionIsOff() {
+        assertDenied(new OriginPolicy("http://127.0.0.1:5180"),
+            request("http", "127.0.0.1", 8083, "http://192.168.35.11:5180", "cross-site"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"abc", "0", "70000", "5180,x"})
+    void rejectsInvalidPrivateNetworkPortsAtStartup(String ports) {
+        assertThatIllegalArgumentException().isThrownBy(() -> new OriginPolicy("", ports));
+    }
+
     private static MockHttpServletRequest request(String scheme, String host, int port, String origin, String fetchSite) {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setScheme(scheme);

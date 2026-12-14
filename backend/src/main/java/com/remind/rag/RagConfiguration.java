@@ -51,15 +51,23 @@ public class RagConfiguration {
     }
     @Bean PublicDataImporter ragPublicDataImporter(PublicDataClient client,RagDocumentRepository repository,
             DatabaseKnowledgeSearch search) { return new PublicDataImporter(client,repository,search); }
-    @Bean OriginPolicy ragOriginPolicy(@Value("${rag.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}") String allowed) {
-        return new OriginPolicy(allowed);
+    @Bean OriginPolicy ragOriginPolicy(@Value("${rag.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}") String allowed,
+            @Value("${rag.private-network-ports:}") String privateNetworkPorts) {
+        return new OriginPolicy(allowed, privateNetworkPorts);
     }
     @Bean WebMvcConfigurer ragCors(OriginPolicy origins) {
         return new WebMvcConfigurer() {
             @Override public void addCorsMappings(CorsRegistry registry) {
-                if(!origins.allowedOrigins().isEmpty()) registry.addMapping("/api/chatbot/**")
-                    .allowedOrigins(origins.allowedOrigins().toArray(String[]::new))
+                if(origins.allowedOrigins().isEmpty() && origins.privateNetworkPorts().isEmpty()) return;
+                var mapping=registry.addMapping("/api/chatbot/**")
                     .allowedMethods("GET","POST","DELETE","OPTIONS").allowCredentials(true).maxAge(600);
+                if(!origins.allowedOrigins().isEmpty()) mapping.allowedOrigins(origins.allowedOrigins().toArray(String[]::new));
+                if(!origins.privateNetworkPorts().isEmpty()) {
+                    // Broad CORS gate for private-network demo screens; OriginPolicy.check() then accepts only literal private IPv4/localhost.
+                    String ports=origins.privateNetworkPorts().stream().sorted().map(String::valueOf).collect(java.util.stream.Collectors.joining(",","[","]"));
+                    mapping.allowedOriginPatterns(java.util.stream.Stream.of("localhost","127.*","10.*","172.*","192.168.*")
+                        .map(host->"http://"+host+":"+ports).toArray(String[]::new));
+                }
             }
         };
     }
