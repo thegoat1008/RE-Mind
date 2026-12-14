@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { useCommunityData, timeAgo } from './useCommunity.js'
 
 // Functional states use the existing screen's text and button styles.
@@ -55,17 +56,40 @@ export function ListTools() {
 
 export function CommentThread() {
   const community = useCommunityData()
-  return <>
-    {community.commentError ? <Message error={community.commentError} /> : !community.comments ? <Message loading /> : community.comments.items.length === 0 ? <Message empty="첫 댓글로 마음을 나눠 주세요." /> : community.comments.items.map(comment => (
-      <div className="design-106" key={comment.id}>
-        <div className="design-107">
-          <p className="design-108">{comment.nickname}</p>
-          <p className="design-109">{timeAgo(comment.createdAt)}</p>
-          {comment.mine && <button className="design-56" disabled={community.busy} onClick={() => community.removeComment(comment)}>삭제</button>}
-        </div>
-        <p className="design-110" data-live-text="true">{comment.content}</p>
+  const items = community.comments?.items || []
+  const children = new Map()
+  const roots = []
+  for (const comment of items) {
+    const parent = items
+      .filter(candidate => candidate.id !== comment.id &&
+        comment.content.startsWith('@' + candidate.nickname + ' ') &&
+        Number(candidate.id) < Number(comment.id))
+      .sort((a, b) => Number(b.id) - Number(a.id))[0]
+    if (parent) children.set(parent.id, [...(children.get(parent.id) || []), comment])
+    else roots.push(comment)
+  }
+  const renderComment = (comment, parent = null) => {
+    const liked = !!community.commentLikes[comment.id]
+    const content = parent ? comment.content.slice(parent.nickname.length + 2) : comment.content
+    return <div className={"design-106" + (parent ? " is-reply" : "")} data-name="comment" key={comment.id}>
+      <div className="design-107">
+        <p className="design-108">{comment.nickname}{comment.nickname === community.post?.nickname && <span className="comment-author"> · 작성자</span>}</p>
+        <p className="design-109">{timeAgo(comment.createdAt)}</p>
+        {comment.mine && <button className="design-56" disabled={community.busy} onClick={() => community.removeComment(comment)}>삭제</button>}
       </div>
-    ))}
+      <p className="design-110" data-live-text="true">{content}</p>
+      <div className="comment-actions">
+        <button type="button" className={"comment-heart" + (liked ? " is-liked" : "")} aria-label="댓글 좋아요" aria-pressed={liked} onClick={() => community.toggleCommentLike(comment.id)}>{liked ? "♥" : "♡"} <span>{liked ? 1 : 0}</span></button>
+        <button type="button" disabled={community.busy} onClick={() => community.setReplyTo(comment)}>답글 달기</button>
+      </div>
+    </div>
+  }
+  const renderBranch = (comment, parent = null) => <Fragment key={comment.id}>
+    {renderComment(comment, parent)}
+    {(children.get(comment.id) || []).map(reply => renderBranch(reply, comment))}
+  </Fragment>
+  return <>
+    {community.commentError ? <Message error={community.commentError} /> : !community.comments ? <Message loading /> : items.length === 0 ? <Message empty="첫 댓글로 마음을 나눠 주세요." /> : roots.map(comment => renderBranch(comment))}
     {community.comments?.hasNext && <button className="design-46" disabled={community.busy} onClick={community.moreComments}>댓글 더 보기</button>}
   </>
 }

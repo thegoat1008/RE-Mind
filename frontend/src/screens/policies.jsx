@@ -3,7 +3,6 @@
 /** @jsxFrag Fragment */
 import { h, Fragment } from '../designRuntime.jsx'
 
-const imgCharacter = `/assets/figma-v2/efa7a.svg`;
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
 const imgNetworkSignalDark = `/assets/figma-v2/4c652.svg`;
 const imgWiFiSignalDark = `/assets/figma-v2/f883c.svg`;
@@ -11,11 +10,6 @@ const imgBatteryDark = `/assets/figma-v2/9efe4.svg`;
 const imgTimeDarkBackgroundMask = `/assets/figma-v2/f965f.svg`;
 const img941 = `/assets/figma-v2/a1382.svg`;
 const imgIconChevL = `/assets/figma-v2/905bb.svg`;
-function Character({ className }) {
-  return <div className={className || "design-150"} data-node-id="5:332" data-name="온이 (Character)">
-      <img alt="" className="design-5" src={imgCharacter} />
-    </div>;
-}
 export default function Component113() {
   return <div className="design-1" data-node-id="179:7101" data-name="11-3 치매 정책 안내">
       <div className="design-2" data-node-id="179:7102" data-name="Status Bar">
@@ -62,18 +56,11 @@ export default function Component113() {
           </p>
         </div>
         <div className="design-341" data-node-id="179:7109" data-name="Scroll">
-          <div className="design-274" data-node-id="179:7110" data-name="온이 안내">
-            <Character className="design-266" />
-            <div className="design-290" data-node-id="179:7112">
-              <p className="design-115">받을 수 있는 지원을</p>
-              <p className="design-116">쉽게 모아 봤어요.</p>
-            </div>
-          </div>
           <div className="design-342" data-node-id="179:7113" data-name="정책 카드">
             <div className="design-96" data-node-id="179:7114" data-name="top">
               <div className="design-343" data-node-id="179:7115" data-name="tag">
                 <p className="design-56" data-node-id="179:7116">
-                  검진
+                  🩺  검진
                 </p>
               </div>
               <p className="design-344" data-node-id="179:7117">
@@ -88,7 +75,7 @@ export default function Component113() {
             <div className="design-96" data-node-id="179:7120" data-name="top">
               <div className="design-343" data-node-id="179:7121" data-name="tag">
                 <p className="design-56" data-node-id="179:7122">
-                  지원금
+                  💵  지원금
                 </p>
               </div>
               <p className="design-344" data-node-id="179:7123">
@@ -103,7 +90,7 @@ export default function Component113() {
             <div className="design-96" data-node-id="179:7126" data-name="top">
               <div className="design-343" data-node-id="179:7127" data-name="tag">
                 <p className="design-56" data-node-id="179:7128">
-                  요양
+                  🛌  요양
                 </p>
               </div>
               <p className="design-344" data-node-id="179:7129">
@@ -118,7 +105,7 @@ export default function Component113() {
             <div className="design-96" data-node-id="179:7132" data-name="top">
               <div className="design-343" data-node-id="179:7133" data-name="tag">
                 <p className="design-56" data-node-id="179:7134">
-                  안전
+                  👮🏻‍♂️  안전
                 </p>
               </div>
               <p className="design-344" data-node-id="179:7135">
@@ -133,7 +120,7 @@ export default function Component113() {
             <div className="design-96" data-node-id="179:7138" data-name="top">
               <div className="design-343" data-node-id="179:7139" data-name="tag">
                 <p className="design-56" data-node-id="179:7140">
-                  의료비
+                  💊  의료비
                 </p>
               </div>
               <p className="design-344" data-node-id="179:7141">
@@ -147,7 +134,9 @@ export default function Component113() {
           <p className="design-346" data-node-id="179:7143">
             지원 조건은 달라질 수 있어요. 가까운 치매안심센터나 치매상담콜센터에서 꼭 확인해 주세요.
           </p>
+          <div className="policy-scroll-spacer" aria-hidden="true" />
         </div>
+        <div className="policy-bottom-fade" aria-hidden="true" />
         <div className="design-347" data-node-id="179:7144" data-name="Button (앱 화면)">
           <p className="design-348" data-node-id="I179:7144;24:968">
             치매상담콜센터 1899-9988

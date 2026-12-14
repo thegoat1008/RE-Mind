@@ -17,6 +17,7 @@ const parents = {
   login: 'welcome', signup: 'login', verify: 'signup', 'forgot-password': 'login',
   'signup-complete': 'verify', 'care-registration': 'signup-complete', 'family-setup': 'care-registration',
   notifications: 'home', 'add-event': 'calendar', 'event-detail': 'calendar',
+  'chat-history': 'chat-modes',
   'delete-event': 'event-detail', 'event-voice': 'calendar', 'family-calendar': 'family-codes',
   'chat-crisis': 'chat',
   'write-mode': 'community', 'write-post': 'community', post: 'community', 'empathy-post': 'community',
@@ -24,7 +25,7 @@ const parents = {
 }
 function currentScreen(route) {
   const key = route.replace(/^#\/?/, '').split('?')[0]
-  if (!legacyDemo && legacyScreens.has(key)) return 'chat'
+  if (!legacyDemo && ['chat-voice'].includes(key)) return 'chat'
   if (key === 'write-mode') return 'write-post'
   if (key === 'empathy-post') return 'post'
   return screenNames.has(key) ? key : 'welcome'
@@ -44,7 +45,7 @@ function useLocalState(key, fallback) {
 }
 
 export default function App() {
-  const [previewScale, setPreviewScale] = useState(() => Math.min(1, window.innerHeight / 874))
+  const [previewScale, setPreviewScale] = useState(() => Math.min(1, window.innerHeight / 874, window.innerWidth / 402))
   const [route, setRoute] = useState(() => window.location.hash)
   const screen = currentScreen(route)
   const showLegacyChat = legacyDemo && legacyScreens.has(screen)
@@ -68,7 +69,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update)
   }, [])
   useEffect(() => {
-    const resize = () => setPreviewScale(Math.min(1, window.innerHeight / 874))
+    const resize = () => setPreviewScale(Math.min(1, window.innerHeight / 874, window.innerWidth / 402))
     window.addEventListener('resize', resize)
     return () => window.removeEventListener('resize', resize)
   }, [])
@@ -154,7 +155,7 @@ export default function App() {
   }
   async function activate({ name, label, eventId }) {
     if (name.startsWith('tab/')) {
-      return go({ home: 'home', calendar: 'calendar', chat: 'chat', community: 'community', settings: 'settings' }[name.slice(4)])
+      return go({ home: 'home', calendar: 'calendar', chat: 'chat-modes', community: 'community', settings: 'settings' }[name.slice(4)])
     }
     if (communityScreens.has(screen)) {
       if (name === '뒤로 버튼') return community.back()
@@ -179,7 +180,9 @@ export default function App() {
     }
     if (label === '로그아웃') return go('login')
     if (name === 'Notification') return go('notifications')
-    if (name === '대화 버튼' || (screen.startsWith('home') && /온이와 대화하기/.test(label))) return go('chat')
+    if (name === '대화 버튼' || (screen.startsWith('home') && /온이와 대화하기/.test(label))) return go('chat-modes')
+    if (screen === 'chat-modes' && name === '모드 카드') return go('chat')
+    if (screen === 'chat-modes' && name === '이전 대화') return go('chat-history')
     if (label === '전체보기') return go('calendar')
     if (label === '관리' || name === '코드 공유' || (name === '카드' && /가족/.test(label))) return go('family-codes')
     if (name === 'EventItem' || name === 'event-card') {
@@ -243,7 +246,10 @@ export default function App() {
       if (/가족 코드/.test(label)) return go('family-codes')
       if (label === '수정') return setToast('프로필 수정은 서버 연동 후 사용할 수 있어요.')
     }
-    if (screen === 'policies' && name === 'Button (앱 화면)') return setToast('정책 상세 정보 연결은 준비 중이에요.')
+    if (screen === 'policies' && name === 'Button (앱 화면)') {
+      window.location.href = 'tel:1899-9988'
+      return
+    }
   }
 
   const context = {
