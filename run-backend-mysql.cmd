@@ -2,9 +2,8 @@
 setlocal
 set "REMIND_ROOT=%~dp0"
 set "REMIND_ROOT=%REMIND_ROOT:~0,-1%"
-rem Build outside OneDrive (same folder rule as start-community.ps1): OneDrive can block Gradle from cleaning backend\build.
-for /f "usebackq delims=" %%k in (`powershell -NoProfile -Command "[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($env:REMIND_ROOT.ToLowerInvariant()))).Replace('-','').Substring(0,12)"`) do set "REMIND_KEY=%%k"
-set "REMIND_BUILD=%LOCALAPPDATA%\remind-build\%REMIND_KEY%\backend"
+rem Build into backend\build. Inside a OneDrive folder, build outside it (same rule as start-community.ps1 and run-ai.cmd): OneDrive can block Gradle from cleaning build folders.
+for /f "usebackq delims=" %%d in (`powershell -NoProfile -Command "$r=$env:REMIND_ROOT; if ($r -match '\\OneDrive') { $k=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($r.ToLowerInvariant()))).Replace('-','').Substring(0,12); $env:LOCALAPPDATA + '\remind-build\' + $k + '\backend' } else { $r + '\backend\build' }"`) do set "REMIND_BUILD=%%d"
 cd /d "%REMIND_ROOT%\backend"
 echo Starting the RE:MIND backend with local MySQL.
 echo Build folder: %REMIND_BUILD%

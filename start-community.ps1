@@ -5,10 +5,14 @@ $frontendPath = Join-Path $projectPath 'frontend'
 $backendPath = Join-Path $projectPath 'backend'
 $logPath = Join-Path $projectPath 'verification'
 $statePath = Join-Path $projectPath '.community-processes.json'
-# Build outside OneDrive: OneDrive placeholders can make Gradle fail to clean backend/build.
-# One folder per project copy so two copies never overwrite each other's jar.
-$projectKey = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($projectPath.ToLowerInvariant()))).Replace('-', '').Substring(0, 12)
-$buildPath = Join-Path $env:LOCALAPPDATA "remind-build\$projectKey\backend"
+# Build into backend\build. Inside a OneDrive folder, build outside it: OneDrive placeholders can make Gradle fail to clean build folders.
+# Outside builds get one folder per project copy so two copies never overwrite each other's jar.
+if ($projectPath -match '\\OneDrive') {
+    $projectKey = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($projectPath.ToLowerInvariant()))).Replace('-', '').Substring(0, 12)
+    $buildPath = Join-Path $env:LOCALAPPDATA "remind-build\$projectKey\backend"
+} else {
+    $buildPath = Join-Path $backendPath 'build'
+}
 $viteHost = if ($Lan) { '0.0.0.0' } else { '127.0.0.1' }
 $springProfile = if ($Database -eq 'MySQL') { 'community-mysql' } else { 'community-local' }
 $nodeCommand = (Get-Command node -ErrorAction Stop).Source
