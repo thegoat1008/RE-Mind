@@ -1,7 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../designRuntime.jsx'
+import { useContext, useEffect, useState } from 'react'
+import { h, Fragment, DesignContext } from '../designRuntime.jsx'
 
 const imgCharacter = `/assets/figma-v2/efa7a.svg`;
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
@@ -16,7 +17,30 @@ function Character({ className }) {
       <img alt="" className="design-5" src={imgCharacter} />
     </div>;
 }
+const resendDeadlineKey = 'remind-verification-resend-deadline'
+function readResendDeadline() {
+  const now = Date.now()
+  try {
+    const saved = Number(sessionStorage.getItem(resendDeadlineKey))
+    if (Number.isFinite(saved) && saved > 0 && saved <= now + 59000) return saved
+  } catch { /* The timer also works without browser storage. */ }
+  const deadline = now + 59000
+  try { sessionStorage.setItem(resendDeadlineKey, String(deadline)) } catch { /* Keep the timer in memory. */ }
+  return deadline
+}
 export default function Component04() {
+  const app = useContext(DesignContext)
+  const [deadline] = useState(readResendDeadline)
+  const [remaining, setRemaining] = useState(() => Math.max(0, Math.ceil((deadline - Date.now()) / 1000)))
+  useEffect(() => {
+    const update = () => {
+      const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+      setRemaining(seconds)
+      if (seconds === 0) window.clearInterval(timer)
+    }
+    const timer = window.setInterval(update, 250)
+    return () => window.clearInterval(timer)
+  }, [deadline])
   return <div className="design-1" data-node-id="179:6912" data-name="04 계정 인증">
       <div className="design-2" data-node-id="179:6913" data-name="Status Bar">
         <div className="design-3" data-node-id="I179:6913;486:2224" data-name="Status">
@@ -93,13 +117,14 @@ export default function Component04() {
             <div className="design-297" data-node-id="179:6934" data-name="cursor" />
           </div>
         </div>
-        <div className="design-298" data-node-id="179:6935" data-name="재전송">
+        <div className="design-298" data-node-id="179:6935" data-name="재전송 안내">
           <p className="design-299" data-node-id="179:6936">
             코드를 받지 못하셨나요?
           </p>
-          <p className="design-300" data-node-id="179:6937">
-            00:59 후 재전송
-          </p>
+          <button type="button" className="design-300 verification-resend" disabled={remaining > 0}
+            onClick={() => app.activate({ name: '재전송' })}>
+            {remaining > 0 ? `00:${String(remaining).padStart(2, '0')} 후 재전송` : '재전송'}
+          </button>
         </div>
         <div className="design-45" data-node-id="179:6938" data-name="spacer" />
         <a className="design-124" data-node-id="179:6939" data-name="Button (앱 화면)">

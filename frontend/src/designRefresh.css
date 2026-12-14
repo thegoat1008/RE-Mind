@@ -201,7 +201,9 @@
 [data-screen='calendar'] [data-name='선택일 헤더'] > p:first-child { color: #000; font-size: 16px; line-height: 22px; }
 [data-screen='calendar'] [data-name='선택일 헤더'] > p:last-child { color: #65706c; font-size: 15px; line-height: 23px; font-weight: 400; }
 .calendar-custom-pill,
-[data-screen='calendar'] [data-node-id='220:6194'] { background: #ea4335; }
+[data-screen='calendar'] .calendar-icon--medicine { background: #f04438; }
+[data-screen='calendar'] .calendar-icon--hospital { background: #ffbf00; }
+[data-screen='calendar'] .calendar-icon--hospital img { filter: brightness(0) invert(1); }
 [data-screen='calendar'] [data-node-id='220:6194'] img { filter: none; }
 [data-screen='calendar'] [data-name='event-card'],
 [data-screen='calendar'] [data-name='EventItem'] { border: 0; box-shadow: 0 4px 8px #0000000f; }
@@ -697,30 +699,33 @@
 [data-screen='emergency'] .emergency-call img { width: 22px; height: 22px; }
 [data-screen='emergency'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
 
-/* AI conversation history. */
+/* AI conversation history: 402 × 874 reference. */
 [data-screen='chat-history'] .chat-history-screen { background: #f5f6f5; color: #000; }
-.chat-history-status { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 54px; flex-shrink: 0; padding: 0 27px 0 33px; color: #000; font-size: 15px; font-weight: 700; }
+.chat-history-status { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 54px; flex-shrink: 0; padding: 0 16px 0 36px; color: #000; font-size: 15px; font-weight: 700; }
 .chat-history-status > div { display: flex; align-items: center; gap: 6px; }
 .chat-history-status img { width: auto; max-width: 25px; height: 12px; }
-.chat-history-content { display: flex; flex-direction: column; width: 100%; min-height: 0; padding: 8px 20px 32px; overflow-y: auto; }
-.chat-history-header { display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; flex-shrink: 0; margin-bottom: 16px; }
-.chat-history-header button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.chat-history-header img { width: 24px; height: 24px; filter: brightness(0); }
-.chat-history-header h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; }
+.chat-history-content { display: flex; flex: 1; flex-direction: column; width: 100%; min-height: 0; padding: 8px 20px 32px; overflow-y: auto; scrollbar-width: none; }
+.chat-history-content::-webkit-scrollbar { display: none; }
+.chat-history-header { display: flex; align-items: center; gap: 6px; width: 100%; height: 40px; flex-shrink: 0; margin-bottom: 12px; }
+.chat-history-header button { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.chat-history-header img { width: 28px; height: 28px; filter: brightness(0); }
+.chat-history-header h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 27px; }
 .chat-history-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-.chat-history-card { display: flex; position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; width: 100%; min-height: 78px; padding: 12px 42px 12px 16px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px #0000000f; color: #000; text-align: left; cursor: pointer; }
+.chat-history-card { display: flex; position: relative; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; min-height: 82px; flex-shrink: 0; padding: 12px 14px 12px 16px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgb(0 0 0 / 6%); color: #000; text-align: left; cursor: pointer; }
 .chat-history-card:focus-visible, .chat-history-header button:focus-visible { outline: 2px solid #4ba637; outline-offset: 2px; }
-.chat-history-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.chat-history-tag { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 2px 12px; border-radius: 999px; background: #e1f0dc; color: #4ba637; font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
-.chat-history-tag.is-empathy { background: #fce8e2; color: #db6040; }
-.chat-history-when { color: #9da6a2; font-size: 14px; line-height: 20px; }
-.chat-history-title { max-width: 100%; overflow: hidden; color: #000; font-size: 16px; font-weight: 700; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
-.chat-history-chevron { position: absolute; top: 50%; right: 18px; transform: translateY(-50%); color: #65706c; font-size: 30px; font-weight: 300; line-height: 1; }
+.chat-history-meta { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.chat-history-tag { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; flex-shrink: 0; padding: 4px 12px; border-radius: 999px; background: #e1f0dc; color: #4ba637; font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.chat-history-tag.is-empathy { background: #fde8e1; color: #d45d3a; }
+.chat-history-when { overflow: hidden; color: #9da6a2; font-size: 14px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.chat-history-summary { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+.chat-history-title { flex: 1; min-width: 0; overflow: hidden; color: #000; font-size: 16px; font-weight: 700; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+.chat-history-chevron { flex: 0 0 24px; color: #65706c; }
 .chat-history-help, .chat-history-session-note { width: 100%; margin: 12px 0 0; color: #65706c; font-size: 14px; line-height: 20px; text-align: center; }
 .chat-history-session-note { margin-top: 8px; font-size: 12px; }
 .chat-history-message { margin: 18px 0; color: #65706c; font-size: 14px; line-height: 21px; text-align: center; }
 .chat-history-message button { margin-top: 12px; padding: 8px 16px; border: 1px solid #e1e6e4; border-radius: 12px; background: #fff; color: #1a4710; cursor: pointer; }
 [data-screen='chat-history'] .chat-history-screen::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
 
 /* Community editor from the updated 10-1 frame. */
 [data-screen='write-post'] .design-111 { gap: 14px; padding-top: 8px; padding-bottom: 32px; }
@@ -795,3 +800,89 @@
 [data-screen='post'] .comment-actions .comment-heart.is-liked { color: #f04438; }
 [data-screen='post'] .comment-author { color: #9da6a2; font-size: 13px; font-weight: 400; }
 [data-screen='post'] [data-name='comment'].is-reply { flex-shrink: 0; }
+
+/* Replies stay one level below their original comment. */
+[data-screen='post'] [data-name='comment'].is-reply { position: relative; overflow: visible; }
+[data-screen='post'] [data-name='comment'].is-reply::before { content: '↳'; position: absolute; top: 0; left: -25px; color: #9da6a2; font-size: 24px; line-height: 28px; }
+[data-screen='post'] .reply-target { left: auto; right: 0; padding: 2px 8px; background: #f4f6f5; }
+[data-screen='post'] .design-108 { min-width: 0; overflow-wrap: anywhere; }
+[data-screen='post'] .design-109 { flex-shrink: 0; }
+
+/* Login: compact type and controls from the updated reference. */
+[data-screen='login'] [data-name='Content'] { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 24px; }
+[data-screen='login'] [data-name='제목'] { height: 76px; gap: 8px; }
+[data-screen='login'] [data-name='제목'] > p:first-child { font-size: 22px; line-height: 28px; }
+[data-screen='login'] [data-name='제목'] > div { height: 40px; font-size: 14px; }
+[data-screen='login'] [data-name='제목'] > div p { line-height: 20px; }
+[data-screen='login'] [data-name^='field/'] { gap: 8px; }
+[data-screen='login'] [data-name^='field/'] > p:first-child { font-size: 14px; line-height: 20px; }
+[data-screen='login'] [data-name='input'] { padding-inline: 14px; }
+[data-screen='login'] [data-name='input'] .design-input { height: auto; font-size: 15px; line-height: 22px; }
+[data-screen='login'] [data-name='보기 버튼'] { padding: 8px 12px; font-size: 14px; line-height: 20px; color: #4ba637; }
+[data-screen='login'] [data-name='보기 버튼'] p { font-size: inherit; line-height: inherit; }
+[data-screen='login'] .design-322 { font-size: 14px; line-height: 20px; }
+[data-screen='login'] [data-node-id='179:7012'] { width: auto; height: 20px; }
+[data-screen='login'] [data-node-id='179:7013'] { height: 50px; }
+[data-screen='login'] [data-name='Button (앱 화면)'] > p { font-size: 16px; line-height: 22px; }
+[data-screen='login'] [data-name='또는'] { gap: 10px; }
+[data-screen='login'] [data-name='또는'] p { width: auto; height: 20px; font-size: 13px; line-height: 20px; }
+[data-screen='login'] [data-name='구글 로그인'] { height: 49px; gap: 10px; }
+[data-screen='login'] [data-name='구글 로그인'] > p { width: auto; height: auto; color: #000; font-size: 17px; line-height: 24px; font-weight: 700; }
+[data-screen='login'] [data-name='회원가입 안내'] { align-items: center; gap: 8px; padding-block: 10px; }
+[data-screen='login'] [data-name='회원가입 안내'] > p,
+[data-screen='login'] [data-name='회원가입 안내'] a { width: auto; height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='login'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+/* Signup and verification follow the compact login typography. */
+[data-screen='signup'] [data-name='Content'],
+[data-screen='verify'] [data-name='Content'] { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 8px; padding-bottom: 32px; }
+[data-screen='signup'] [data-name='Content'] { gap: 12px; }
+[data-screen='verify'] [data-name='Content'] { gap: 24px; }
+[data-screen='signup'] [data-name='Header'],
+[data-screen='verify'] [data-name='Header'] { height: 40px; min-height: 40px; gap: 6px; }
+[data-screen='signup'] [data-name='Header'] { margin-bottom: 4px; }
+[data-screen='signup'] [data-name='Header'] > p,
+[data-screen='verify'] [data-name='Header'] > p { color: #000; height: 27px; font-size: 20px; line-height: 27px; }
+[data-screen='signup'] [data-name='뒤로 버튼'] img,
+[data-screen='verify'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+[data-screen='signup'] [data-name^='field/'] { gap: 8px; }
+[data-screen='signup'] [data-name^='field/'] > p:first-child { height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='signup'] [data-name='input'] { height: 52px; padding-inline: 14px; }
+[data-screen='signup'] [data-name='input'] .design-input { height: auto; color: #000; font-size: 15px; line-height: 22px; }
+[data-screen='signup'] .design-input::placeholder { color: #9da6a2; }
+[data-screen='signup'] [data-name='보기 버튼'] { padding: 8px 12px; color: #4ba637; font-size: 14px; line-height: 20px; }
+[data-screen='signup'] [data-name='보기 버튼'] p { font-size: inherit; line-height: inherit; }
+[data-screen='signup'] .design-305 { font-size: 13px; line-height: 20px; }
+[data-screen='signup'] [data-name='Button (앱 화면)'],
+[data-screen='verify'] [data-name='Button (앱 화면)'] { height: 50px; }
+[data-screen='signup'] [data-name='Button (앱 화면)'] > p,
+[data-screen='verify'] [data-name='Button (앱 화면)'] > p { font-size: 16px; line-height: 22px; }
+[data-screen='signup'] [data-name='개인정보 동의'] { min-height: 52px; padding: 12px 14px; gap: 10px; background: #e1f0dc; }
+[data-screen='signup'] .design-270 { color: #000; font-size: 15px; line-height: 22px; }
+[data-screen='signup'] .design-311 { font-size: 14px; line-height: 20px; }
+[data-screen='signup'] .design-312 { font-size: 13px; }
+[data-screen='signup'] .design-312 p { line-height: 20px; }
+[data-screen='verify'] [data-name='온이 안내'] { min-height: 82px; padding: 12px 16px; gap: 14px; border-radius: 24px; }
+[data-screen='verify'] .design-290 { color: #000; font-size: 15px; }
+[data-screen='verify'] .design-290 p { line-height: 23px; }
+[data-screen='verify'] [data-name='제목'] > p { height: auto; font-size: 22px; line-height: 30px; }
+[data-screen='verify'] [data-name='인증 코드'] { gap: 10px; }
+[data-screen='verify'] [data-name^='code/'] { height: 64px; border: 1.5px solid #e1e6e4; }
+[data-screen='verify'] [data-name^='code/']:focus-within { border: 2px solid #4ba637; }
+[data-screen='verify'] .verification-input { color: #000; font-size: 28px; line-height: 38px; }
+[data-screen='verify'] [data-name='재전송 안내'] { gap: 8px; flex-wrap: wrap; font-size: 13px; line-height: 20px; white-space: normal; }
+[data-screen='signup'] > .design-1::after,
+[data-screen='verify'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+[data-screen='verify'] .verification-resend { padding: 0; border: 0; background: transparent; font: inherit; font-weight: 500; color: #4ba637; cursor: pointer; font-variant-numeric: tabular-nums; }
+[data-screen='verify'] .verification-resend:disabled { cursor: default; }
+[data-screen='verify'] .verification-resend:focus-visible { outline: 2px solid #4ba637; outline-offset: 4px; border-radius: 4px; }
+
+/* Keep the family code field and connect button on one baseline. */
+[data-screen='family-setup'] [data-name='받은 코드 입력'] [data-name='row'] { align-items: stretch; gap: 10px; }
+[data-screen='family-setup'] [data-name='받은 코드 입력'] [data-name='input'],
+[data-screen='family-setup'] [data-node-id='195:5962'] { height: 50px; min-height: 50px; border-radius: 16px; }
+[data-screen='family-setup'] [data-name='받은 코드 입력'] [data-name='input'] { flex: 1 1 0; min-width: 0; padding-inline: 14px; }
+[data-screen='family-setup'] [data-name='받은 코드 입력'] .design-input { width: 100%; min-width: 0; height: auto; font-size: 16px; line-height: 22px; }
+[data-screen='family-setup'] [data-node-id='195:5962'] { flex: 0 0 112px; padding-inline: 12px; }
+[data-screen='family-setup'] [data-node-id='195:5962'] > p { font-size: 16px; line-height: 22px; }

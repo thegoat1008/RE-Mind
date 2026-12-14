@@ -65,7 +65,7 @@ export default function Component102() {
           </p>
         </div>
         {post && <div className="design-89" data-node-id="179:6219" data-name="입력창">
-          {community.replyTo && <div className="reply-target">{community.replyTo.nickname}님에게 답글 <button type="button" aria-label="답글 취소" onClick={() => community.setReplyTo(null)}>×</button></div>}
+          {community.replyTo && <div className="reply-target"><button type="button" aria-label="답글 취소" onClick={() => community.setReplyTo(null)}>답글 취소 ×</button></div>}
           <div className="design-90" data-node-id="179:6220" data-name="input">
             <input className="design-91 design-input" aria-label="댓글" placeholder={community.replyTo ? community.replyTo.nickname + "님에게 답글 남기기" : "경험과 방법을 남겨 주세요"} maxLength={1000} disabled={community.busy}
               value={community.comment} onChange={event => community.setComment(event.target.value)}

@@ -56,7 +56,6 @@ export default function Component03() {
             회원가입
           </p>
         </div>
-        <p className="design-302" data-node-id="179:6948">{`몇 가지만 적어 주세요. `}</p>
         <div className="design-20" data-node-id="179:6949" data-name="field/이름">
           <p className="design-21" data-node-id="179:6950">
             이름

@@ -203,7 +203,10 @@ export default function App() {
       if (label === '로그인') return go('home')
       if (/구글/.test(label)) return setToast('구글 로그인은 서버 연동 후 사용할 수 있어요.')
     }
-    if (screen === 'signup' && label === '계정 만들기') return go('verify')
+    if (screen === 'signup' && label === '계정 만들기') {
+      try { sessionStorage.removeItem('remind-verification-resend-deadline') } catch { /* The timer can run without storage. */ }
+      return go('verify')
+    }
     if (screen === 'verify') {
       if (label === '인증하기') return go('signup-complete')
       if (name === '재전송') return setToast('인증 메일 발송은 서버 연동 후 사용할 수 있어요.')

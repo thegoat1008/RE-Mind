@@ -457,7 +457,7 @@ export default function Component08() {
           <div className="design-207" data-node-id="220:6191" data-name="일정 목록">
             <div className="design-208" data-node-id="220:6192" data-name="Frame">
               <div className="design-209" data-node-id="220:6193" data-name="Frame">
-                <div className="design-210" data-node-id="220:6194" data-name="Frame">
+                <div className="design-210 calendar-icon--medicine" data-node-id="220:6194" data-name="Frame">
                   <div className="design-61" data-node-id="220:6195" data-name="pill">
                     <img alt="" className="design-5" src={imgPill} />
                   </div>
@@ -479,7 +479,7 @@ export default function Component08() {
             </div>
             <div className="design-208" data-node-id="220:6203" data-name="Frame">
               <div className="design-209" data-node-id="220:6204" data-name="Frame">
-                <div className="design-210" data-node-id="220:6205" data-name="Frame">
+                <div className="design-210 calendar-icon--hospital" data-node-id="220:6205" data-name="Frame">
                   <div className="design-61" data-node-id="220:6206" data-name="plus">
                     <img alt="" className="design-5" src={imgPlus} />
                   </div>

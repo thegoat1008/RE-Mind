@@ -18,7 +18,9 @@ interface CommunityPostRepository extends JpaRepository<CommunityPost, Long>, Jp
 }
 
 interface CommunityCommentRepository extends JpaRepository<CommunityComment, Long> {
-    Page<CommunityComment> findByPostId(Long postId, Pageable pageable);
+    Page<CommunityComment> findByPostIdAndParentIdIsNull(Long postId, Pageable pageable);
+    List<CommunityComment> findByPostIdAndParentIdInOrderByCreatedAtAscIdAsc(Long postId, List<Long> parentIds);
+    boolean existsByParentId(Long parentId);
     void deleteByPostId(Long postId);
 }
 
