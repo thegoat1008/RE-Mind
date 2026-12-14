@@ -12,7 +12,6 @@ const img941 = `/assets/figma-v2/a1382.svg`;
 const imgIconChevL = `/assets/figma-v2/905bb.svg`;
 const imgGroup = `/assets/figma-v2/d29d6.svg`;
 const imgGroup1 = `/assets/figma-v2/31c73.svg`;
-const imgLock = `/assets/figma-v2/8cb8b.svg`;
 const imgToggle = `/assets/figma-v2/463bf.svg`;
 export default function Component111() {
   return <div className="design-1" data-node-id="179:6078" data-name="11-1 가족 코드 관리">
@@ -93,16 +92,9 @@ export default function Component111() {
                 </p>
               </div>
             </div>
-            <div className="family-code-privacy" data-name="코드 안내">
-              <img alt="" src={imgLock} />
-              <p>코드를 입력한 가족은 일정만 볼 수 있어요.<br />대화 내용은 보이지 않아요.</p>
-            </div>
           </div>
         </div>
         <div className="design-32" data-node-id="196:5358" data-name="새 코드">
-          <p className="design-33" data-node-id="196:5359">
-            새 코드를 만들면 이전 코드는 쓸 수 없어요.
-          </p>
           <p className="design-34" data-node-id="196:5360">
             새 코드 만들기
           </p>
@@ -168,5 +160,6 @@ export default function Component111() {
           </p>
         </a>
       </div>
+      <div data-name="Home Indicator" />
     </div>;
 }

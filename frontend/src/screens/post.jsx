@@ -65,13 +65,14 @@ export default function Component102() {
           </p>
         </div>
         {post && <div className="design-89" data-node-id="179:6219" data-name="입력창">
+          {community.replyTo && <div className="reply-target">{community.replyTo.nickname}님에게 답글 <button type="button" aria-label="답글 취소" onClick={() => community.setReplyTo(null)}>×</button></div>}
           <div className="design-90" data-node-id="179:6220" data-name="input">
-            <input className="design-91 design-input" aria-label="댓글" placeholder="경험과 방법을 남겨 주세요" maxLength={1000} disabled={community.busy}
+            <input className="design-91 design-input" aria-label="댓글" placeholder={community.replyTo ? community.replyTo.nickname + "님에게 답글 남기기" : "경험과 방법을 남겨 주세요"} maxLength={1000} disabled={community.busy}
               value={community.comment} onChange={event => community.setComment(event.target.value)}
               onKeyDown={event => { if (event.key === "Enter" && !event.nativeEvent.isComposing) community.addComment(); }} />
-            <div className="design-92" data-node-id="179:6222" data-name="icon/mic">
+            <button type="button" className="design-92" data-node-id="179:6222" data-name="icon/mic" aria-label="댓글 음성 입력" onClick={() => community.dictate('comment')}>
               <img alt="" className="design-5" src={imgIconMic} />
-            </div>
+            </button>
           </div>
           <div className="design-93" data-node-id="179:6225" data-name="보내기" aria-label="댓글 보내기" disabled={community.busy} onClick={community.addComment}>
             <div className="design-92" data-node-id="179:6226" data-name="icon/send">

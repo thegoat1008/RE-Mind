@@ -11,7 +11,6 @@ const imgTimeDarkBackgroundMask = `/assets/figma-v2/f965f.svg`;
 const img941 = `/assets/figma-v2/a1382.svg`;
 const imgIconChevR = `/assets/figma-v2/d7e34.svg`;
 const imgToggle = `/assets/figma-v2/463bf.svg`;
-const imgGroup = `/assets/figma-v2/daa30.svg`;
 const imgGroup1 = `/assets/figma-v2/492e0.svg`;
 const imgGroup2 = `/assets/figma-v2/9a8d3.svg`;
 const imgGroup3 = `/assets/figma-v2/acaf5.svg`;
@@ -202,29 +201,17 @@ export default function Component11() {
               </div>
             </div>
           </div>
-          <div className="design-66" data-node-id="179:6190" data-name="개인정보 안내">
-            <div className="design-67" data-node-id="179:6191" data-name="icon/lock">
-              <div className="design-68" data-node-id="179:6192" data-name="Group">
-                <div className="design-69">
-                  <img alt="" className="design-28" src={imgGroup} />
-                </div>
-              </div>
-            </div>
-            <p className="design-70" data-node-id="179:6195">
-              AI 대화는 나만 볼 수 있어요. 가족에게 공유되지 않아요.
-            </p>
-          </div>
           <p className="design-57" data-node-id="179:6196">
             글자 크기
           </p>
           <div className="design-24" data-node-id="179:6197" data-name="chips">
-            <Chip nodeId="179:6198" className="design-71" label="보통" />
+            <Chip nodeId="179:6198" className="design-71" label="작게" />
             <div className="design-72" data-node-id="179:6199" data-name="Chip (앱 화면)">
               <p className="design-73" data-node-id="I179:6199;24:977">
-                크게
+                보통
               </p>
             </div>
-            <Chip nodeId="179:6200" className="design-71" label="아주 크게" />
+            <Chip nodeId="179:6200" className="design-71" label="크게" />
           </div>
           <div className="design-63" data-node-id="179:6201" data-name="알림 설정">
             <div className="design-64" data-node-id="179:6202" data-name="row">
@@ -246,6 +233,7 @@ export default function Component11() {
               로그아웃
             </p>
           </div>
+          <div className="settings-scroll-spacer" aria-hidden="true" />
         </div>
       </div>
       <div className="design-75" data-node-id="179:6210" data-name="TabBar (앱 화면)">
