@@ -12,11 +12,11 @@ const img941 = `/assets/figma-v2/a1382.svg`;
 const imgIconChevL = `/assets/figma-v2/905bb.svg`;
 const imgPhone = `/assets/figma-v2/367f7.svg`;
 const emergencyItems = [
-  { id: '119', title: '쓰러지거나 크게 다쳤어요', details: ['119 구급 신고'] },
-  { id: 'lost', title: '환자가 길을 잃었어요', details: ['경찰 112 · 실종 신고 182'] },
-  { id: 'care', title: '돌봄이 막막해요', details: ['치매상담콜센터 1899-9988', '매일 오전 7시~오후 10시'] },
-  { id: 'medicine', title: '약을 잘못 드셨어요', details: ['119 또는 가까운 약국·병원에', '먼저 문의하세요'] },
-  { id: 'mental', title: '제 마음이 너무 힘들어요', details: ['마음 상담 109 · 1577-0199', '24시간'] },
+  { id: '119', title: '쓰러지거나 크게 다쳤어요', details: ['119 구급 신고'], phone: '119' },
+  { id: 'lost', title: '환자가 길을 잃었어요', details: ['경찰 112 · 실종 신고 182'], phone: '112' },
+  { id: 'care', title: '돌봄이 막막해요', details: ['치매상담콜센터 1899-9988', '24시간 365일'], phone: '1899-9988' },
+  { id: 'medicine', title: '약을 잘못 드셨어요', details: ['119 또는 가까운 약국·병원에', '먼저 문의하세요'], phone: '119' },
+  { id: 'mental', title: '제 마음이 너무 힘들어요', details: ['마음 상담 109 · 1577-0199', '24시간'], phone: '109' },
 ]
 export default function Component114() {
   return <div className="design-1" data-node-id="179:7145" data-name="11-4 긴급 안내">
@@ -65,9 +65,10 @@ export default function Component114() {
               <p className="emergency-card-title">{item.title}</p>
               <div className="emergency-card-details">{item.details.map((line) => <p key={line}>{line}</p>)}</div>
             </div>
-            <div className="emergency-call" data-name="전화 버튼" data-node-id={`emergency-${item.id}`}>
+            <button type="button" className="emergency-call" data-name="전화 버튼" data-node-id={`emergency-${item.id}`}
+              aria-label={`${item.title}: ${item.phone} 전화`} onClick={() => { window.location.href = `tel:${item.phone}` }}>
               <img alt="" src={imgPhone} /><span>전화</span>
-            </div>
+            </button>
           </div>)}
         </div>
       </div>

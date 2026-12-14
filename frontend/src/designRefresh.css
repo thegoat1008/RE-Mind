@@ -94,9 +94,15 @@
   box-shadow: 0 4px 8px #0000000f;
 }
 [data-screen='home'] .design-210 { width: 40px; height: 40px; border-radius: 12px; }
-[data-screen='home'] .design-211 { gap: 2px; }
+[data-screen='home'] .design-211 { gap: 4px; }
 [data-screen='home'] .design-212 { height: 22px; color: #000; font-size: 16px; line-height: 22px; }
 [data-screen='home'] .design-213 { height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='home'] [data-node-id='179:6743'] .design-210 { background: #ea4335; }
+[data-screen='home'] [data-node-id='186:10074'] .design-210 { background: #fbbc05; }
+[data-screen='home'] [data-node-id='186:10122'] .design-210 { background: #4285f4; }
+[data-screen='home'] :is(.design-214, .design-215):has([data-name='check'][aria-checked='false']) { border: 1px solid #9da6a2; background: #fff; }
+[data-screen='home'] :is(.design-214, .design-215):has([data-name='check'][aria-checked='true']) { border: 0; background: #4ba637; }
+[data-screen='home'] [data-name='check'][aria-checked='false'] img { visibility: hidden; }
 [data-screen='home'] .design-252 {
   height: 68px;
   min-height: 68px;
@@ -240,6 +246,24 @@
 [data-screen='family-codes'] [data-name='공유 범위'] { border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
 [data-screen='care-registration'] [data-name='온이 안내'],
 [data-screen='family-setup'] [data-name='온이 안내'] { padding: 12px; border: 1px solid #cce3c4; background: #e1f0dc; }
+[data-screen='care-registration'] [data-name='Content'] { gap: 12px; padding-bottom: 34px; }
+[data-screen='care-registration'] [data-name='Header'] { gap: 6px; }
+[data-screen='care-registration'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+.app-viewport[data-screen='care-registration'] [data-name='Header'] > p:nth-child(2) { color: #000; font-size: 20px; line-height: 27px; }
+.app-viewport[data-screen='care-registration'] [data-name='Header'] > p:last-child { width: auto; color: #65706c; font-size: 15px; line-height: 23px; }
+[data-screen='care-registration'] [data-name='온이 안내'] { gap: 10px; }
+[data-screen='care-registration'] .design-267 { color: #000; font-size: 14px; }
+[data-screen='care-registration'] .design-268,
+[data-screen='care-registration'] .design-269 { line-height: 22px; }
+[data-screen='care-registration'] [data-name='input'] .design-input { color: #000; font-size: 16px; line-height: 23px; }
+[data-screen='care-registration'] [data-name='input'] .design-input::placeholder { color: #9da6a2; opacity: 1; }
+[data-screen='care-registration'] .design-271 { column-gap: 8px; row-gap: 10px; }
+[data-screen='care-registration'] .design-181 { column-gap: 8px; row-gap: 10px; }
+[data-screen='care-registration'] [data-name='Chip (앱 화면)'] .design-49,
+[data-screen='care-registration'] [data-name='Chip (앱 화면)'][aria-pressed='false'] p { color: #000; }
+[data-screen='care-registration'] [data-name='Chip (앱 화면)'][aria-pressed='true'] { background: #4ba637; border-color: #4ba637; }
+[data-screen='care-registration'] [data-name='Chip (앱 화면)'][aria-pressed='true'] p { color: #fff; }
+[data-screen='care-registration'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
 
 /* Functional AI screens use separate components from the original Figma export. */
 .oni-workspace { background: #f5f6f5; color: #000; }
@@ -269,14 +293,80 @@
 [data-screen='settings'] [data-name='도움 받기'] > [data-name='row'],
 [data-screen='settings'] [data-name='돌봄'] > [data-name='row'] { padding: 12px 14px; border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
 [data-screen='settings'] [data-name='알림 설정'] { border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; }
+/* Match the newer settings frame's compact type and card rhythm. */
+.app-viewport[data-screen='settings'] [data-name='Content'] { padding-bottom: 0; }
+.app-viewport[data-screen='settings'] [data-name='Content'] > p:first-child { height: 28px; font-size: 22px; line-height: 28px; }
+.app-viewport[data-screen='settings'] [data-name='Scroll'] { flex: 1 0 0; height: auto; min-height: 0; }
+.app-viewport[data-screen='settings'] [data-name='프로필'] { height: 76px; gap: 10px; }
+.app-viewport[data-screen='settings'] [data-name='프로필'] [data-name='avatar'] { width: 48px; height: 48px; border-radius: 24px; }
+.app-viewport[data-screen='settings'] [data-name='avatar'] > p { width: auto; height: 22px; color: #fff; font-size: 16px; line-height: 22px; }
+.app-viewport[data-screen='settings'] [data-name='프로필'] > p:last-child { width: auto; height: 20px; font-size: 14px; line-height: 20px; }
+.app-viewport[data-screen='settings'] [data-name='Scroll'] > p { height: 20px; }
+.app-viewport[data-screen='settings'] [data-name='도움 받기'],
+.app-viewport[data-screen='settings'] [data-name='돌봄'] { gap: 8px; }
+.app-viewport[data-screen='settings'] [data-name='도움 받기'] > [data-name='row'],
+.app-viewport[data-screen='settings'] [data-name='돌봄'] > [data-name='row'] { height: 68px; gap: 10px; }
+.app-viewport[data-screen='settings'] [data-name='row'] [data-name='text'] > p:first-child,
+.app-viewport[data-screen='settings'] [data-name='프로필'] [data-name='text'] > p:first-child { height: 22px; }
+.app-viewport[data-screen='settings'] [data-name='row'] [data-name='text'] > p:nth-child(2),
+.app-viewport[data-screen='settings'] [data-name='프로필'] [data-name='text'] > p:nth-child(2) { height: 20px; }
+.app-viewport[data-screen='settings'] [data-name='알림 설정'] { padding-inline: 14px; }
+.app-viewport[data-screen='settings'] [data-name='알림 설정'] > [data-name='row'] { height: 68px; gap: 10px; padding-block: 12px; }
+.app-viewport[data-screen='settings'] [data-name='chips'] { gap: 8px; }
+.app-viewport[data-screen='settings'] [data-name='chips'] > [data-name='Chip (앱 화면)'] { width: 59px; height: 40px; padding: 0; }
+.app-viewport[data-screen='settings'] [data-name='chips'] > .design-72 { width: 56px; }
+.app-viewport[data-screen='settings'] [data-name='chips'] p { font-size: 15px; line-height: 23px; }
+.app-viewport[data-screen='settings'] .settings-scroll-spacer { flex: 0 0 106px; width: 1px; }
 [data-screen='hospitals'] [data-name='병원 카드'],
 [data-screen='policies'] [data-name='정책 카드'],
 [data-screen='emergency'] [data-name='row'] { border: 0; border-radius: 16px; box-shadow: 0 4px 16px #0000000f; background: #fff; }
 [data-screen='hospitals'] [data-name='검색'] { border-radius: 16px; }
+/* Hospital search layout from the current Figma frame. The map remains a live-data slot. */
+.app-viewport[data-screen='hospitals'] [data-name='Content'] { gap: 12px; padding-bottom: 24px; }
+.app-viewport[data-screen='hospitals'] [data-name='Header'] { gap: 6px; }
+.app-viewport[data-screen='hospitals'] [data-name='뒤로 버튼'] { width: 40px; height: 40px; }
+.app-viewport[data-screen='hospitals'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+.app-viewport[data-screen='hospitals'] [data-name='Header'] > p { color: #000; font-size: 20px; line-height: 27px; }
+.app-viewport[data-screen='hospitals'] [data-name='검색'] { height: 52px; gap: 10px; padding-inline: 14px; }
+.app-viewport[data-screen='hospitals'] [data-name='검색'] > p { height: 23px; color: #9da6a2; font-size: 16px; line-height: 23px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] { gap: 8px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] > [data-name='Chip (앱 화면)'] { height: 40px; padding-inline: 14px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] > [data-name='Chip (앱 화면)']:nth-child(1) { width: 56px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] > [data-name='Chip (앱 화면)']:nth-child(2) { width: 114px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] > [data-name='Chip (앱 화면)']:nth-child(3) { width: 59px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] p { font-size: 15px; line-height: 23px; }
+.app-viewport[data-screen='hospitals'] [data-name='필터'] > .design-72 p { color: #fff; }
+.app-viewport[data-screen='hospitals'] [data-name='목록'] { gap: 10px; }
+.app-viewport[data-screen='hospitals'] [data-name='병원 카드'] { height: 68px; gap: 10px; padding: 12px 12px 12px 14px; }
+.app-viewport[data-screen='hospitals'] [data-name='병원 카드'] [data-name='text'] > p:first-child { height: 22px; color: #000; font-size: 16px; line-height: 22px; }
+.app-viewport[data-screen='hospitals'] [data-name='병원 카드'] [data-name='text'] > p:nth-child(2) { height: 20px; color: #65706c; font-size: 14px; line-height: 20px; }
+.app-viewport[data-screen='hospitals'] [data-name='전화 버튼'] { width: 90px; height: 39px; padding-inline: 12px; }
+.app-viewport[data-screen='hospitals'] [data-name='전화 버튼'] [data-name='icon/phone'] { width: 22px; height: 22px; }
+.app-viewport[data-screen='hospitals'] [data-name='전화 버튼'] > p { width: auto; height: 20px; font-size: 14px; line-height: 20px; }
+.app-viewport[data-screen='hospitals'] > .design-1::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 100px; background: #000; }
 [data-screen='policies'] [data-name='온이 안내'],
 [data-screen='emergency'] [data-name='온이 안내'],
 [data-screen='forgot-password'] [data-name='온이 안내'],
 [data-screen='verify'] [data-name='온이 안내'] { background: #e1f0dc; border: 1px solid #cce3c4; border-radius: 20px; }
+/* Compact policy list in the updated design. */
+.app-viewport[data-screen='policies'] [data-name='Content'] { gap: 12px; }
+.app-viewport[data-screen='policies'] [data-name='Header'] { gap: 6px; }
+.app-viewport[data-screen='policies'] [data-name='뒤로 버튼'] { width: 40px; height: 40px; }
+.app-viewport[data-screen='policies'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+.app-viewport[data-screen='policies'] [data-name='Header'] > p { color: #000; font-size: 20px; line-height: 27px; }
+.app-viewport[data-screen='policies'] [data-name='Scroll'] { flex: 0 0 760px; height: 760px; min-height: 0; gap: 6px; }
+.app-viewport[data-screen='policies'] [data-name='정책 카드'] { height: 98px; gap: 6px; padding: 12px 16px; }
+.app-viewport[data-screen='policies'] [data-name='정책 카드'] [data-name='top'] { height: 28px; gap: 8px; }
+.app-viewport[data-screen='policies'] [data-name='정책 카드'] [data-name='tag'] { height: 28px; padding: 4px 12px; background: #e1f0dc; }
+.app-viewport[data-screen='policies'] [data-name='정책 카드'] [data-name='tag'] > p { width: auto; height: 20px; font-size: 14px; line-height: 20px; }
+.app-viewport[data-screen='policies'] [data-name='정책 카드'] [data-name='top'] > p { width: auto; height: 22px; color: #000; font-size: 16px; line-height: 22px; }
+.app-viewport[data-screen='policies'] [data-name='정책 카드'] > p { width: 100%; height: 40px; color: #000; font-size: 14px; line-height: 20px; }
+.app-viewport[data-screen='policies'] [data-name='Scroll'] > p { width: 100%; height: 40px; color: #65706c; font-size: 14px; line-height: 20px; }
+.app-viewport[data-screen='policies'] .policy-scroll-spacer { flex: 0 0 94px; width: 1px; }
+.app-viewport[data-screen='policies'] .policy-bottom-fade { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: 124px; pointer-events: none; background: linear-gradient(to bottom, #f5f6f500, #f5f6f5 45%, #f5f6f5); }
+.app-viewport[data-screen='policies'] [data-name='Button (앱 화면)'] { z-index: 2; bottom: 34px; height: 50px; }
+.app-viewport[data-screen='policies'] [data-name='Button (앱 화면)'] > p { font-size: 16px; line-height: 22px; }
+.app-viewport[data-screen='policies'] > .design-1::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 100px; background: #000; }
 [data-screen='login'] [data-name='Content'],
 [data-screen='signup'] [data-name='Content'],
 [data-screen='verify'] [data-name='Content'],
@@ -313,6 +403,32 @@
 [data-screen='chat-modes'] [data-name='모드 카드'],
 [data-screen='write-mode'] [data-name='모드 카드'],
 [data-screen='chat-history'] [data-name='대화 카드'] { border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; background: #fff; }
+/* AI conversation choice, based on the updated 09-2 frame. */
+[data-screen='chat-modes'] .design-376 { height: auto; min-height: 0; gap: 15px; padding: 20px 20px 110px; overflow-y: auto; }
+[data-screen='chat-modes'] .design-377 { height: 56px; padding: 0; gap: 12px; overflow: visible; }
+[data-screen='chat-modes'] .design-266 { width: 56px; height: 56px; }
+[data-screen='chat-modes'] .design-39 { gap: 2px; }
+[data-screen='chat-modes'] .design-122 { width: auto; height: auto; color: #000; font-size: 18px; line-height: 25px; }
+[data-screen='chat-modes'] .design-123 { width: auto; height: auto; color: #65706c; font-size: 14px; line-height: 21px; }
+[data-screen='chat-modes'] .design-291 { gap: 8px; margin-bottom: -6px; overflow: visible; }
+[data-screen='chat-modes'] [data-node-id='179:7393'],
+[data-screen='chat-modes'] [data-node-id='179:7394'] { height: auto; }
+[data-screen='chat-modes'] .design-378 { color: #000; font-size: 22px; line-height: 28px; }
+[data-screen='chat-modes'] .design-379,
+[data-screen='chat-modes'] .design-380 { line-height: 28px; }
+[data-screen='chat-modes'] .design-381 { height: auto; color: #65706c; font-size: 16px; line-height: 24px; }
+[data-screen='chat-modes'] .design-382 { gap: 10px; margin-bottom: -6px; overflow: visible; }
+[data-screen='chat-modes'] .design-383 { height: 92px; gap: 14px; padding: 16px; border: 0; border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='chat-modes'] .design-384 { width: 56px; height: 56px; background: #e1f0dc; }
+[data-screen='chat-modes'] .design-383:nth-child(2) .design-384 { background: #fce8e2; }
+[data-screen='chat-modes'] .design-chat-mode-icon--heart img { filter: brightness(0) saturate(100%) invert(48%) sepia(74%) saturate(550%) hue-rotate(324deg); }
+[data-screen='chat-modes'] .design-385 { gap: 2px; overflow: visible; }
+[data-screen='chat-modes'] .design-386 { width: auto; height: auto; color: #000; font-size: 20px; line-height: 28px; white-space: nowrap; }
+[data-screen='chat-modes'] .design-41 { color: #65706c; font-size: 14px; line-height: 21px; }
+[data-screen='chat-modes'] .design-389 { height: 48px; padding: 10px 14px; background: #e1f0dc; border-radius: 16px; }
+[data-screen='chat-modes'] .design-390 { color: #65706c; font-size: 16px; line-height: 24px; }
+[data-screen='chat-modes'] .design-389 img { filter: brightness(0) saturate(100%) invert(55%) sepia(30%) saturate(1147%) hue-rotate(66deg); }
+
 [data-screen='chat-crisis'] [data-name='위기 안내 카드'] { border-radius: 24px; box-shadow: 0 4px 16px #0000000f; }
 [data-screen='chat-voice'] [data-name='bubble'],
 [data-screen='chat-crisis'] [data-name='bubble'] { border-radius: 20px; }
@@ -323,7 +439,7 @@
 [data-screen='chat'] .design-151 { gap: 10px; padding-top: 4px; padding-bottom: 169px; }
 [data-screen='chat'] .design-152 { gap: 10px; }
 [data-screen='chat'] .design-157 { color: #65706c; font-size: 14px; line-height: 20px; }
-[data-screen='chat'] .design-158 { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='chat'] .design-158 { color: #c62828; font-size: 12px; line-height: 18px; }
 [data-screen='chat'] .design-159 { bottom: 110px; gap: 8px; height: 44px; }
 [data-screen='chat'] .design-159.oni-composer { padding: 0; border: 0; background: transparent; }
 [data-screen='chat'] .design-159 .design-90 { height: 43px; border-radius: 26px; background: #fff; border: 1px solid #e1e6e4; }
@@ -499,7 +615,6 @@
   font-size: 14px;
   line-height: 20px;
 }
-[data-screen='family-codes'] .family-code-privacy,
 [data-screen='family-setup'] [data-name='code-card'] [data-name='안내'] {
   display: flex;
   align-items: center;
@@ -508,14 +623,6 @@
   min-width: 0;
   color: #000;
 }
-[data-screen='family-codes'] .family-code-privacy img {
-  display: block;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
-  filter: brightness(0);
-}
-[data-screen='family-codes'] .family-code-privacy p,
 [data-screen='family-setup'] [data-name='code-card'] .design-277 {
   min-width: 0;
   color: #000;
@@ -530,6 +637,50 @@
 [data-screen='family-setup'] [data-name='code-card'] .design-277 p { line-height: 20px; }
 [data-screen='family-setup'] [data-name='code-card'] [data-name='icon/lock'] img { filter: brightness(0); }
 
+/* The progress label shares the header with the title but uses a smaller style. */
+.app-viewport[data-screen='family-setup'] [data-name='Header'] { height: 40px; gap: 6px; }
+.app-viewport[data-screen='family-setup'] [data-name='뒤로 버튼'] { width: 40px; height: 40px; }
+.app-viewport[data-screen='family-setup'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+.app-viewport[data-screen='family-setup'] > .design-1 [data-name='Header'] > p:last-child {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 20px;
+  color: #65706c;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* Family code management follows the 11-1 Figma frame. */
+[data-screen='family-codes'] .design-15 { gap: 0; padding-top: 8px; padding-bottom: 34px; }
+[data-screen='family-codes'] .design-16 { height: 40px; gap: 6px; margin-bottom: 12px; }
+[data-screen='family-codes'] .design-17 { width: 40px; height: 40px; }
+[data-screen='family-codes'] .design-18 img { filter: brightness(0); }
+[data-screen='family-codes'] .design-19 { color: #000; font-size: 22px; line-height: 27px; }
+[data-screen='family-codes'] .design-20 { gap: 8px; margin-bottom: 12px; }
+[data-screen='family-codes'] .design-21 { width: auto; height: 20px; color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='family-codes'] .design-22 { height: 117px; gap: 10px; padding: 16px; }
+[data-screen='family-codes'] .design-23 { width: auto; height: 34px; color: #000; font-size: 28px; line-height: 34px; letter-spacing: 2.24px; }
+[data-screen='family-codes'] .design-24 { gap: 8px; }
+[data-screen='family-codes'] .design-extra-1 { height: 39px; gap: 6px; }
+[data-screen='family-codes'] .design-29 { width: auto; height: 20px; color: #000; font-size: 14px; line-height: 20px; }
+[data-screen='family-codes'] .design-32 { height: 20px; justify-content: flex-end; padding: 0 10px; margin-bottom: 24px; }
+[data-screen='family-codes'] .design-34 { width: auto; height: 20px; color: #000; font-size: 14px; line-height: 20px; }
+[data-screen='family-codes'] .design-35 { height: 22px; margin-bottom: 12px; color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='family-codes'] .design-36 { gap: 10px; margin-bottom: 12px; }
+[data-screen='family-codes'] .design-37 { height: 64px; gap: 10px; padding: 10px 14px 10px 12px; }
+[data-screen='family-codes'] .design-extra-2 { width: 40px; height: 40px; }
+[data-screen='family-codes'] .design-37:first-child [data-name='avatar'] { background: #ffb6a7; }
+[data-screen='family-codes'] .design-37:nth-child(2) [data-name='avatar'] { background: #ffd9a0; }
+[data-screen='family-codes'] .design-38 { width: auto; height: 22px; color: #fff; font-size: 16px; line-height: 22px; }
+[data-screen='family-codes'] .design-40 { width: 100%; height: 22px; color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='family-codes'] .design-41 { width: 100%; height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='family-codes'] .design-42 { width: auto; height: 20px; font-size: 14px; line-height: 20px; }
+[data-screen='family-codes'] .design-43 { height: 68px; padding: 12px 12px 12px 14px; }
+[data-screen='family-codes'] .design-46 { height: 50px; border: 0; background: #4ba637; }
+[data-screen='family-codes'] .design-47 { color: #fff; font-size: 16px; line-height: 22px; }
+
 
 /* Updated emergency guide. */
 [data-screen='emergency'] .design-15 { gap: 12px; padding: 8px 20px 32px; overflow-x: hidden; overflow-y: auto; }
@@ -538,10 +689,109 @@
 [data-screen='emergency'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
 .app-viewport[data-screen='emergency'] > .design-1 [data-name='Header'] > p { width: auto; height: auto; color: #000; font-size: 20px; line-height: 27px; }
 [data-screen='emergency'] .emergency-list { display: flex; flex-direction: column; gap: 14px; width: 100%; }
-[data-screen='emergency'] .emergency-card { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 78px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px #0000000f; }
+[data-screen='emergency'] .emergency-card { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 78px; padding: 16px 12px 16px 16px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px #0000000f; }
 [data-screen='emergency'] .emergency-card-text { display: flex; flex: 1 1 auto; flex-direction: column; gap: 4px; min-width: 0; }
 [data-screen='emergency'] .emergency-card-title { color: #000; font-size: 16px; font-weight: 700; line-height: 22px; }
 [data-screen='emergency'] .emergency-card-details { color: #65706c; font-size: 14px; font-weight: 400; line-height: 20px; }
-[data-screen='emergency'] .emergency-call { display: flex; flex: 0 0 90px; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 16px; background: #e83e3e; color: #fff; font-size: 16px; font-weight: 700; line-height: 22px; cursor: pointer; }
-[data-screen='emergency'] .emergency-call img { width: 20px; height: 20px; }
+[data-screen='emergency'] .emergency-call { display: flex; flex: 0 0 90px; align-items: center; justify-content: center; gap: 6px; height: 39px; padding: 0; border: 0; border-radius: 16px; background: #e03e3e; color: #fff; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; cursor: pointer; }
+[data-screen='emergency'] .emergency-call img { width: 22px; height: 22px; }
 [data-screen='emergency'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+/* AI conversation history. */
+[data-screen='chat-history'] .chat-history-screen { background: #f5f6f5; color: #000; }
+.chat-history-status { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 54px; flex-shrink: 0; padding: 0 27px 0 33px; color: #000; font-size: 15px; font-weight: 700; }
+.chat-history-status > div { display: flex; align-items: center; gap: 6px; }
+.chat-history-status img { width: auto; max-width: 25px; height: 12px; }
+.chat-history-content { display: flex; flex-direction: column; width: 100%; min-height: 0; padding: 8px 20px 32px; overflow-y: auto; }
+.chat-history-header { display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; flex-shrink: 0; margin-bottom: 16px; }
+.chat-history-header button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.chat-history-header img { width: 24px; height: 24px; filter: brightness(0); }
+.chat-history-header h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; }
+.chat-history-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.chat-history-card { display: flex; position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; width: 100%; min-height: 78px; padding: 12px 42px 12px 16px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px #0000000f; color: #000; text-align: left; cursor: pointer; }
+.chat-history-card:focus-visible, .chat-history-header button:focus-visible { outline: 2px solid #4ba637; outline-offset: 2px; }
+.chat-history-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.chat-history-tag { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 2px 12px; border-radius: 999px; background: #e1f0dc; color: #4ba637; font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.chat-history-tag.is-empathy { background: #fce8e2; color: #db6040; }
+.chat-history-when { color: #9da6a2; font-size: 14px; line-height: 20px; }
+.chat-history-title { max-width: 100%; overflow: hidden; color: #000; font-size: 16px; font-weight: 700; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+.chat-history-chevron { position: absolute; top: 50%; right: 18px; transform: translateY(-50%); color: #65706c; font-size: 30px; font-weight: 300; line-height: 1; }
+.chat-history-help, .chat-history-session-note { width: 100%; margin: 12px 0 0; color: #65706c; font-size: 14px; line-height: 20px; text-align: center; }
+.chat-history-session-note { margin-top: 8px; font-size: 12px; }
+.chat-history-message { margin: 18px 0; color: #65706c; font-size: 14px; line-height: 21px; text-align: center; }
+.chat-history-message button { margin-top: 12px; padding: 8px 16px; border: 1px solid #e1e6e4; border-radius: 12px; background: #fff; color: #1a4710; cursor: pointer; }
+[data-screen='chat-history'] .chat-history-screen::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+/* Community editor from the updated 10-1 frame. */
+[data-screen='write-post'] .design-111 { gap: 14px; padding-top: 8px; padding-bottom: 32px; }
+[data-screen='write-post'] [data-name='Header'] { gap: 8px; }
+[data-screen='write-post'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+[data-screen='write-post'] [data-name='Header'] .design-19 { color: #000; font-size: 20px; line-height: 28px; }
+[data-screen='write-post'] .design-20 { gap: 6px; }
+[data-screen='write-post'] .design-20 > .design-21 { color: #65706c; font-size: 14px; font-weight: 500; line-height: 20px; }
+[data-screen='write-post'] .design-112 { height: 52px; padding-inline: 16px; border: 1.5px solid #e1e6e4; border-radius: 16px; }
+[data-screen='write-post'] .design-112 .design-input { width: 100%; color: #000; font-size: 16px; line-height: 23px; }
+[data-screen='write-post'] [data-name='textarea'] { height: 220px; padding: 14px; }
+[data-screen='write-post'] [data-name='textarea'] textarea { color: #000; font-size: 16px; line-height: 23px; }
+[data-screen='write-post'] .design-input::placeholder { color: #9da6a2; }
+[data-screen='write-post'] .design-117 { right: 14px; bottom: 14px; width: 120px; height: 40px; padding-inline: 12px; gap: 6px; border-radius: 16px; background: #e1f0dc; }
+[data-screen='write-post'] .design-117 .design-56 { color: #4ba637; font-size: 14px; line-height: 20px; }
+[data-screen='write-post'] .design-120 { min-height: 68px; padding: 12px 16px; }
+[data-screen='write-post'] .design-121 { gap: 2px; }
+[data-screen='write-post'] .design-122 { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='write-post'] .design-123 { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='write-post'] .design-124 { height: 50px; }
+[data-screen='write-post'] .design-125 { font-size: 16px; line-height: 22px; }
+[data-screen='write-post'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+/* Community post and comment detail from the updated 10-2 frames. */
+[data-screen='post'] .design-88 { gap: 12px; padding: 8px 20px 96px; }
+[data-screen='post'] [data-name='Header'] .design-19 { color: #000; font-size: 20px; line-height: 28px; }
+[data-screen='post'] [data-name='뒤로 버튼'] img { filter: brightness(0); }
+[data-screen='post'] .design-94 { flex: 1 1 auto; height: auto; min-height: 0; padding-bottom: 8px; overflow-x: hidden; }
+[data-screen='post'] [data-name='게시글'] { gap: 12px; padding: 16px; }
+[data-screen='post'] .design-97 { padding: 4px 10px; background: #e1f0dc; }
+[data-screen='post'] .design-97 .design-56 { color: #4ba637; font-size: 14px; line-height: 20px; }
+[data-screen='post'] .design-99 { color: #9da6a2; font-size: 14px; line-height: 20px; }
+[data-screen='post'] .design-100 { height: auto; color: #000; font-size: 20px; line-height: 28px; }
+[data-screen='post'] .design-101 { color: #000; font-size: 20px; line-height: 28px; }
+[data-screen='post'] .design-103 { height: auto; color: #65706c; font-size: 16px; line-height: 24px; }
+[data-screen='post'] [data-name='반응'] { gap: 6px; min-height: 24px; }
+[data-screen='post'] [data-name='반응'] .design-21 { color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='post'] [data-name='반응'] .design-104 { width: 10px; }
+[data-screen='post'] [data-name='반응'] .design-61 { width: 20px; height: 20px; }
+[data-screen='post'] .design-35 { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='post'] [data-name='댓글 목록'] { gap: 10px; overflow: visible; }
+[data-screen='post'] [data-name='comment'] { gap: 8px; min-height: 98px; padding: 14px; }
+[data-screen='post'] [data-name='comment'] .design-107 { gap: 8px; font-size: 14px; line-height: 20px; }
+[data-screen='post'] [data-name='comment'] .design-108,
+[data-screen='post'] [data-name='comment'] .design-109 { color: #9da6a2; font-size: 14px; line-height: 20px; }
+[data-screen='post'] [data-name='comment'] .design-110 { color: #000; font-size: 16px; line-height: 24px; }
+[data-screen='post'] .comment-actions { display: flex; align-items: center; gap: 12px; width: 100%; }
+[data-screen='post'] .comment-actions button { padding: 0; border: 0; background: transparent; color: #65706c; font-size: 14px; line-height: 20px; }
+[data-screen='post'] .comment-actions button:disabled { opacity: .5; }
+[data-screen='post'] .design-89 { bottom: 24px; height: 46px; gap: 8px; z-index: 2; }
+[data-screen='post'] .design-90 { height: 46px; padding: 0 12px 0 16px; border-radius: 24px; }
+[data-screen='post'] .design-90 .design-input { color: #000; font-size: 16px; line-height: 22px; }
+[data-screen='post'] .design-90 .design-input::placeholder { color: #9da6a2; }
+[data-screen='post'] .design-93 { width: 46px; height: 46px; border-radius: 50%; }
+[data-screen='post'] .reply-target { position: absolute; left: 0; bottom: 52px; display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 6px 10px; border-radius: 10px; background: #e1f0dc; color: #305d29; font-size: 13px; }
+[data-screen='post'] .reply-target button { border: 0; background: transparent; color: inherit; cursor: pointer; }
+[data-screen='post'] > .design-1::after { content: ''; position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+[data-screen='post'] [data-name='comment'].is-reply { width: calc(100% - 32px); margin-left: 32px; border: 1px solid #e1e6e4; background: #f9fbfa; }
+
+/* Keep live post content inside the card on long titles and narrow text. */
+[data-screen='post'] .design-100,
+[data-screen='post'] .design-101,
+[data-screen='post'] .design-103,
+[data-screen='post'] [data-name='comment'] .design-110 { width: 100%; min-width: 0; height: auto; overflow-wrap: anywhere; white-space: normal; }
+[data-screen='post'] [data-name='반응'] > p:last-child { width: auto; min-width: 0; max-width: 45%; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+[data-screen='post'] .design-89 { width: calc(100% - 40px); overflow: visible; border: 0; background: transparent; }
+[data-screen='post'] .design-90 { min-width: 0; }
+[data-screen='post'] .design-93 { cursor: pointer; }
+[data-screen='post'] .design-92 { flex: 0 0 22px; width: 22px; height: 22px; cursor: pointer; }
+[data-screen='post'] .comment-actions .comment-heart { display: inline-flex; align-items: center; gap: 4px; color: #65706c; font-size: 23px; line-height: 20px; }
+[data-screen='post'] .comment-actions .comment-heart span { font-size: 14px; }
+[data-screen='post'] .comment-actions .comment-heart.is-liked { color: #f04438; }
+[data-screen='post'] .comment-author { color: #9da6a2; font-size: 13px; font-weight: 400; }
+[data-screen='post'] [data-name='comment'].is-reply { flex-shrink: 0; }

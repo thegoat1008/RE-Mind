@@ -1,7 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../designRuntime.jsx'
+import { useContext } from 'react'
+import { h, Fragment, DesignContext } from '../designRuntime.jsx'
 
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
 const imgNetworkSignalDark = `/assets/figma-v2/4c652.svg`;
@@ -13,7 +14,7 @@ const imgIconChevL = `/assets/figma-v2/905bb.svg`;
 const imgGroup = `/assets/figma-v2/5e22c.svg`;
 const img = `/assets/figma-v2/bc033.svg`;
 const imgGroup1 = `/assets/figma-v2/367f7.svg`;
-function Chip({ className, nodeId, label = "칩", state = "default" }) {
+function Chip({ className, nodeId, label = "칩" }) {
   return <div className={className || "design-48"} data-node-id={nodeId} data-name="Chip (앱 화면)">
       <p className="design-49" data-node-id="24:975">
         {label}
@@ -21,6 +22,8 @@ function Chip({ className, nodeId, label = "칩", state = "default" }) {
     </div>;
 }
 export default function Component112() {
+  const { selections } = useContext(DesignContext)
+  const selectedCategory = selections['hospitals:Chip (앱 화면)']?.split(':').at(-1) || '전체'
   return <div className="design-1" data-node-id="179:7041" data-name="11-2 병원 찾기">
       <div className="design-2" data-node-id="179:7042" data-name="Status Bar">
         <div className="design-3" data-node-id="I179:7042;486:2224" data-name="Status">
@@ -78,13 +81,9 @@ export default function Component112() {
           </p>
         </div>
         <div className="design-24" data-node-id="179:7055" data-name="필터">
-          <div className="design-72" data-node-id="179:7056" data-name="Chip (앱 화면)">
-            <p className="design-73" data-node-id="I179:7056;24:977">
-              전체
-            </p>
-          </div>
-          <Chip nodeId="179:7057" className="design-71" label="치매안심센터" />
-          <Chip nodeId="179:7058" className="design-71" label="병원" />
+          <Chip nodeId="179:7056" className={selectedCategory === '전체' ? 'design-72' : 'design-71'} label="전체" />
+          <Chip nodeId="179:7057" className={selectedCategory === '치매안심센터' ? 'design-72' : 'design-71'} label="치매안심센터" />
+          <Chip nodeId="179:7058" className={selectedCategory === '병원' ? 'design-72' : 'design-71'} label="병원" />
         </div>
         <div className="design-334" data-node-id="179:7059" data-name="지도">
           <div className="design-335" data-node-id="179:7060" data-name="지도 그림">
@@ -92,10 +91,10 @@ export default function Component112() {
           </div>
         </div>
         <div className="design-36" data-node-id="179:7073" data-name="목록">
-          <div className="design-43" data-node-id="179:7074" data-name="병원 카드">
+          {selectedCategory !== '병원' && <div className="design-43" data-node-id="179:7074" data-name="병원 카드">
             <div className="design-39" data-node-id="179:7075" data-name="text">
               <p className="design-40" data-node-id="179:7076">
-                행복동 치매안심센터
+                강서구 치매안심센터
               </p>
               <p className="design-41" data-node-id="179:7077">
                 치매안심센터 · 350m
@@ -113,8 +112,8 @@ export default function Component112() {
                 전화
               </p>
             </div>
-          </div>
-          <div className="design-43" data-node-id="179:7083" data-name="병원 카드">
+          </div>}
+          {selectedCategory !== '치매안심센터' && <div className="design-43" data-node-id="179:7083" data-name="병원 카드">
             <div className="design-39" data-node-id="179:7084" data-name="text">
               <p className="design-40" data-node-id="179:7085">
                 서울행복병원
@@ -135,8 +134,8 @@ export default function Component112() {
                 전화
               </p>
             </div>
-          </div>
-          <div className="design-43" data-node-id="179:7092" data-name="병원 카드">
+          </div>}
+          {selectedCategory !== '치매안심센터' && <div className="design-43" data-node-id="179:7092" data-name="병원 카드">
             <div className="design-39" data-node-id="179:7093" data-name="text">
               <p className="design-40" data-node-id="179:7094">
                 푸른 신경과의원
@@ -157,7 +156,7 @@ export default function Component112() {
                 전화
               </p>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </div>;
