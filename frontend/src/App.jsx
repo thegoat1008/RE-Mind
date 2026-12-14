@@ -8,11 +8,23 @@ import './designPrecision.css'
 import { CommunityContext, communityScreens, useCommunity } from './community/useCommunity.js'
 import './community/bindings.css'
 import './designRefresh.css'
+import * as authApi from './auth/api.js'
+import './auth/auth.css'
 
 const modules = import.meta.glob('./screens/*.jsx', { eager: true })
 const screenNames = new Set(manifest.map((screen) => screen.key))
 const legacyDemo = import.meta.env.MODE === 'oni'
 const legacyScreens = new Set(['chat', 'chat-modes', 'chat-voice', 'chat-history'])
+// Figma node ids of the signup/login input boxes (fields are stored as `${screen}:${nodeId}`).
+const authFields = {
+  signupName: 'signup:179:6951', signupEmail: 'signup:179:6955', signupPassword: 'signup:179:6959',
+  loginEmail: 'login:179:7003', loginPassword: 'login:179:7007',
+}
+const pendingSignupKey = 'remind-signup-pending-v1'
+const resendDeadlineKey = 'remind-verification-resend-deadline'
+function loadPendingSignup() {
+  try { return JSON.parse(sessionStorage.getItem(pendingSignupKey) || 'null') } catch { return null }
+}
 const parents = {
   login: 'welcome', signup: 'login', verify: 'signup', 'forgot-password': 'login',
   'signup-complete': 'verify', 'care-registration': 'signup-complete', 'family-setup': 'care-registration',
@@ -61,6 +73,11 @@ export default function App() {
   const [selectedEventId, setSelectedEventId] = useState(null)
   const [editingEventId, setEditingEventId] = useState(null)
   const community = useCommunity({ screen, route, notify: setToast })
+  const [auth, setAuth] = useState(authApi.loadSession)
+  const [pendingSignup, setPendingSignupState] = useState(loadPendingSignup)
+  const [privacyAgreed, setPrivacyAgreed] = useState(true)
+  const [authBusy, setAuthBusy] = useState(false)
+  const [verifyRun, setVerifyRun] = useState(0)
   const Screen = modules[`./screens/${screen}.jsx`].default
 
   useEffect(() => {
@@ -79,12 +96,122 @@ export default function App() {
     setToast('')
   }, [route])
   useEffect(() => {
+    // The consent switch starts checked each time the signup screen opens.
+    if (screen === 'signup') setPrivacyAgreed(true)
+  }, [route])
+  useEffect(() => {
+    // A saved login is checked once; an expired or revoked one is dropped.
+    if (!auth) return
+    authApi.fetchMe(auth.token)
+      .then((user) => updateAuth({ token: auth.token, user }))
+      .catch((error) => { if (error.status === 401) updateAuth(null) })
+  }, [])
+  useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(''), 3500)
     return () => window.clearTimeout(timer)
   }, [toast])
 
   function go(key) { if (screenNames.has(key)) window.location.hash = `/${key}` }
+  function updateAuth(session) {
+    authApi.saveSession(session)
+    setAuth(session)
+  }
+  function setPendingSignup(pending) {
+    try {
+      if (pending) sessionStorage.setItem(pendingSignupKey, JSON.stringify(pending))
+      else sessionStorage.removeItem(pendingSignupKey)
+    } catch { /* Keep the pending signup in memory when storage is blocked. */ }
+    setPendingSignupState(pending)
+  }
+  function clearFields(...keys) {
+    setFields((current) => Object.fromEntries(Object.entries(current).filter(([key]) => !keys.includes(key))))
+  }
+  function restartResendTimer() {
+    try { sessionStorage.removeItem(resendDeadlineKey) } catch { /* The timer can run without storage. */ }
+    setVerifyRun((run) => run + 1)
+  }
+  async function runAuth(task) {
+    if (authBusy) return
+    setAuthBusy(true)
+    try { await task() }
+    catch (error) { setToast(error.message || '처리하지 못했어요. 잠시 후 다시 시도해 주세요.') }
+    finally { setAuthBusy(false) }
+  }
+  function createAccount() {
+    const name = fields[authFields.signupName]?.trim() || ''
+    const email = fields[authFields.signupEmail]?.trim() || ''
+    const password = fields[authFields.signupPassword] || ''
+    if (!name) return setToast('이름을 입력해 주세요.')
+    if (!email) return setToast('이메일을 입력해 주세요.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setToast('이메일 형식을 확인해 주세요.')
+    if ([...password].length < 8) return setToast('비밀번호는 8자 이상 입력해 주세요.')
+    if (!privacyAgreed) return setToast('개인정보 수집·이용에 동의해 주세요.')
+    return runAuth(async () => {
+      try {
+        const started = await authApi.startSignup(name, email, password, true)
+        setPendingSignup({ name, email: started.email })
+        setVerificationCodeState(['', '', '', ''])
+        try { sessionStorage.removeItem(resendDeadlineKey) } catch { /* The timer can run without storage. */ }
+        clearFields(authFields.signupPassword)
+        go('verify')
+      } catch (error) {
+        // A code was mailed less than a minute ago for this address: continue with that code.
+        if (error.code === 'RESEND_TOO_SOON' && pendingSignup?.email === email.toLowerCase()) return go('verify')
+        throw error
+      }
+    })
+  }
+  function confirmCode() {
+    if (!pendingSignup) {
+      setToast('회원가입을 처음부터 다시 진행해 주세요.')
+      return go('signup')
+    }
+    const code = verificationCode.join('')
+    if (!/^\d{4}$/.test(code)) return setToast('인증 코드 숫자 4자리를 입력해 주세요.')
+    return runAuth(async () => {
+      try {
+        const result = await authApi.verifySignup(pendingSignup.email, code)
+        updateAuth(result)
+        setPendingSignup(null)
+        setVerificationCodeState(['', '', '', ''])
+        clearFields(authFields.signupName, authFields.signupEmail, authFields.signupPassword)
+        go('signup-complete')
+      } catch (error) {
+        if (['CODE_MISMATCH', 'CODE_EXPIRED', 'TOO_MANY_ATTEMPTS'].includes(error.code)) setVerificationCodeState(['', '', '', ''])
+        if (error.code === 'EMAIL_TAKEN' || error.code === 'SIGNUP_NOT_FOUND') setPendingSignup(null)
+        throw error
+      }
+    })
+  }
+  function resendSignupCode() {
+    if (!pendingSignup) {
+      setToast('회원가입을 처음부터 다시 진행해 주세요.')
+      return go('signup')
+    }
+    return runAuth(async () => {
+      await authApi.resendCode(pendingSignup.email)
+      setVerificationCodeState(['', '', '', ''])
+      restartResendTimer()
+      setToast(`인증 코드를 다시 보냈어요. (${pendingSignup.email})`)
+    })
+  }
+  function signIn() {
+    const email = fields[authFields.loginEmail]?.trim() || ''
+    const password = fields[authFields.loginPassword] || ''
+    if (!email) return setToast('이메일을 입력해 주세요.')
+    if (!password) return setToast('비밀번호를 입력해 주세요.')
+    return runAuth(async () => {
+      updateAuth(await authApi.login(email, password))
+      clearFields(authFields.loginPassword)
+      go('home')
+    })
+  }
+  function signOut() {
+    if (auth) authApi.logout(auth.token).catch(() => { /* The local session is cleared either way. */ })
+    updateAuth(null)
+    go('login')
+  }
   function saveDraft(kind) {
     const draft = Object.fromEntries(Object.entries(fields).filter(([key]) => key.startsWith(`${screen}:`)))
     try { sessionStorage.setItem(`remind-${kind}-draft`, JSON.stringify(draft)) }
@@ -169,7 +296,9 @@ export default function App() {
     if (name === '뒤로 버튼') return go(parents[screen] || 'home')
     if (name === 'icon/cal') return openDatePicker()
     if (name === 'calendar-day') return selectDate(`${calendarMonth}-${String(Number(label)).padStart(2, '0')}`)
-    if (['보기 버튼', 'toggle', 'check', '개인정보 동의'].includes(name)) return
+    // The consent row and its check box are separate buttons; either one flips the consent.
+    if (name === '개인정보 동의' || (screen === 'signup' && name === 'check')) return setPrivacyAgreed((agreed) => !agreed)
+    if (['보기 버튼', 'toggle', 'check'].includes(name)) return
     if (['calendar', 'family-calendar'].includes(screen) && label === '오늘') return selectDate(localDate())
     if (name === 'btn 복사') return copyCode()
     if (name === 'btn 공유') {
@@ -178,7 +307,7 @@ export default function App() {
       catch (error) { if (error.name !== 'AbortError') return copyCode() }
       return
     }
-    if (label === '로그아웃') return go('login')
+    if (label === '로그아웃') return signOut()
     if (name === 'Notification') return go('notifications')
     if (name === '대화 버튼' || (screen.startsWith('home') && /온이와 대화하기/.test(label))) return go('chat-modes')
     if (screen === 'chat-modes' && name === '모드 카드') return go('chat')
@@ -200,16 +329,13 @@ export default function App() {
     if (screen === 'login') {
       if (/비밀번호/.test(label)) return go('forgot-password')
       if (/회원가입/.test(label)) return go('signup')
-      if (label === '로그인') return go('home')
+      if (label === '로그인') return signIn()
       if (/구글/.test(label)) return setToast('구글 로그인은 서버 연동 후 사용할 수 있어요.')
     }
-    if (screen === 'signup' && label === '계정 만들기') {
-      try { sessionStorage.removeItem('remind-verification-resend-deadline') } catch { /* The timer can run without storage. */ }
-      return go('verify')
-    }
+    if (screen === 'signup' && label === '계정 만들기') return createAccount()
     if (screen === 'verify') {
-      if (label === '인증하기') return go('signup-complete')
-      if (name === '재전송') return setToast('인증 메일 발송은 서버 연동 후 사용할 수 있어요.')
+      if (label === '인증하기') return confirmCode()
+      if (name === '재전송') return resendSignupCode()
     }
     if (screen === 'forgot-password' && name === 'Button (앱 화면)') return setToast('비밀번호 재설정 메일은 서버 연동 후 보낼 수 있어요.')
     if (screen === 'signup-complete') return go(label === '나중에 할게요' ? 'home-empty' : 'care-registration')
@@ -257,6 +383,7 @@ export default function App() {
 
   const context = {
     screen, fields, selections, activate, notificationsRead, verificationCode, setVerificationCode,
+    user: auth?.user || null, pendingSignup, authBusy,
     events, selectedDate, calendarMonth, selectDate, setCalendarMonth,
     selectedEvent: events.find((event) => event.id === selectedEventId),
     eventsForDate: events.filter((event) => occursOn(event, selectedDate)),
@@ -271,7 +398,8 @@ export default function App() {
     <DesignContext.Provider value={context}>
       <CommunityContext.Provider value={community}>
       <main className="desktop-stage" style={{ '--preview-scale': previewScale, '--preview-offset': `${(previewScale - 1) * 437}px` }}>
-        <div className="app-viewport" data-screen={screen} data-community-live={communityScreens.has(screen)} key={showLegacyChat ? 'legacy-chat' : route}>
+        <div className="app-viewport" data-screen={screen} data-community-live={communityScreens.has(screen)} key={showLegacyChat ? 'legacy-chat' : screen === 'verify' ? `${route}:${verifyRun}` : route} aria-busy={authBusy || undefined}
+          data-privacy-agreed={screen === 'signup' ? String(privacyAgreed) : undefined}>
           {showLegacyChat ? <AiWorkspace screen={screen} go={go} /> : <Screen />}
           {toast && <div className="app-toast" role="status">{toast}</div>}
           {datePickerOpen && screen === 'add-event' && <div className="date-picker-backdrop" onClick={() => setDatePickerOpen(false)}>

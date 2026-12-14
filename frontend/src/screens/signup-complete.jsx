@@ -1,7 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../designRuntime.jsx'
+import { useContext } from 'react'
+import { h, Fragment, DesignContext } from '../designRuntime.jsx'
 
 const imgCharacter = `/assets/figma-v2/efa7a.svg`;
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
@@ -16,6 +17,7 @@ function Character({ className }) {
     </div>;
 }
 export default function Component041() {
+  const user = useContext(DesignContext).user
   return <div className="design-1" data-node-id="179:6901" data-name="04-1 가입 완료">
       <div className="design-2" data-node-id="179:6902" data-name="Status Bar">
         <div className="design-3" data-node-id="I179:6902;486:2224" data-name="Status">
@@ -54,7 +56,7 @@ export default function Component041() {
           <Character className="design-287" />
         </div>
         <p className="design-288" data-node-id="179:6906">
-          가입을 환영해요, 지은님!
+          {`가입을 환영해요, ${user?.name || '지은'}님!`}
         </p>
         <div className="design-289" data-node-id="179:6907">
           <p className="design-115">온이가 곁에서 함께할게요.</p>
