@@ -68,6 +68,6 @@ export const api = {
   remove: id => authenticated(`/posts/${id}`, { method: 'DELETE' }),
   like: (id, liked) => authenticated(`/posts/${id}/like`, { method: liked ? 'PUT' : 'DELETE' }),
   comments: (id, page = 0, signal) => authenticated(`/posts/${id}/comments?page=${page}`, { signal }),
-  addComment: (id, content) => authenticated(`/posts/${id}/comments`, { method: 'POST', body: JSON.stringify({ content }) }),
+  addComment: (id, content, parentId = null) => authenticated(`/posts/${id}/comments`, { method: 'POST', body: JSON.stringify({ content, parentId }) }),
   removeComment: (id, commentId) => authenticated(`/posts/${id}/comments/${commentId}`, { method: 'DELETE' }),
 }

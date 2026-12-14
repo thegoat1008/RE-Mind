@@ -55,7 +55,10 @@ class CommunityPost {
 }
 
 @Entity
-@Table(name = "community_comments", indexes = @Index(name = "idx_community_comments_post", columnList = "post_id"))
+@Table(name = "community_comments", indexes = {
+    @Index(name = "idx_community_comments_post", columnList = "post_id"),
+    @Index(name = "idx_community_comments_parent", columnList = "post_id,parent_id")
+})
 class CommunityComment {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
@@ -67,6 +70,8 @@ class CommunityComment {
     String content;
     @Column(nullable = false)
     Instant createdAt;
+    Long parentId;
+    Boolean deleted = false;
     protected CommunityComment() {}
     CommunityComment(CommunityPost post, CommunityMember author, String content) {
         this.post = post;

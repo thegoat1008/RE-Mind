@@ -138,6 +138,39 @@ class CommunityIntegrationTest {
         assertEquals(0, number(literal, "totalElements"));
     }
 
+    @Test void repliesStayWithTheirParentAcrossPagesAndDeletion() {
+        String owner = session(), visitor = session();
+        long id = post(owner, "SOLUTION", "답글 확인 " + unique());
+        String path = "/posts/" + id + "/comments";
+        long first = number(call("POST", path, visitor, Map.of("content", "첫 댓글")), "id");
+        long second = number(call("POST", path, visitor, Map.of("content", "같은 사람의 두 번째 댓글")), "id");
+        Reply reply = call("POST", path, owner, Map.of("content", "첫 댓글의 답글", "parentId", first));
+        assertEquals(201, reply.status, reply.body);
+        long replyId = number(reply, "id");
+        assertEquals(first, number(reply, "parentId"));
+        assertTrue(reply.body.contains("\"postAuthor\":true"));
+        Reply newest = call("GET", path + "?size=1", visitor, null);
+        assertEquals(second, number(newest, "id"));
+        assertFalse(newest.body.contains("첫 댓글의 답글"));
+        Reply older = call("GET", path + "?size=1&page=1", visitor, null);
+        assertEquals(first, number(older, "id"));
+        assertTrue(older.body.contains("첫 댓글의 답글"));
+        assertTrue(older.body.contains("\"replies\":[{"));
+        Reply nested = call("POST", path, visitor, Map.of("content", "답글에 대한 답글", "parentId", replyId));
+        assertEquals(201, nested.status);
+        assertEquals(first, number(nested, "parentId"));
+        long other = post(owner, "SOLUTION", "다른 글 " + unique());
+        assertEquals(404, call("POST", "/posts/" + other + "/comments", owner,
+                Map.of("content", "잘못된 연결", "parentId", first)).status);
+        assertEquals(204, call("DELETE", path + "/" + first, visitor, null).status);
+        Reply retained = call("GET", path, visitor, null);
+        assertTrue(retained.body.contains("삭제된 댓글이에요."));
+        assertTrue(retained.body.contains("첫 댓글의 답글"));
+        assertEquals(400, call("POST", path, owner, Map.of("content", "삭제 후 답글", "parentId", first)).status);
+        assertEquals(3, number(call("GET", "/posts/" + id, owner, null), "commentCount"));
+        assertEquals(204, call("DELETE", "/posts/" + id, owner, null).status);
+    }
+
     @Test void invalidInputsAndUnknownPostsReturnUsefulErrors() {
         String token = session();
         assertEquals(400, call("POST", "/posts", token, Map.of("mode", "SOLUTION", "title", "   ", "content", "내용")).status);
