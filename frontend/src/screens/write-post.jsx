@@ -83,7 +83,7 @@ export default function Component101() {
                   </div>
                 </div>
               </div>
-              <p className="design-56" data-node-id="179:6292">{community.listening ? "듣는 중…" : "말로 쓰기"}</p>
+              <p className="design-56" data-node-id="179:6292">{community.listening ? "듣는 중…" : "음성 작성"}</p>
             </div>
           </div>
         </div>

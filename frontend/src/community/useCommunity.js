@@ -45,6 +45,8 @@ export function useCommunity({ screen, route, notify }) {
   const [comments, setComments] = useState(null)
   const [commentError, setCommentError] = useState('')
   const [comment, setComment] = useState('')
+  const [replyTo, setReplyTo] = useState(null)
+  const [commentLikes, setCommentLikes] = useState({})
   const [busy, setBusy] = useState(false)
   const lock = useRef(false)
   const routeRef = useRef(route)
@@ -82,7 +84,7 @@ export function useCommunity({ screen, route, notify }) {
   }, [screen, debouncedQuery, mode, sort, mine, page, revision])
   useEffect(() => {
     if (!['post', 'empathy-post'].includes(screen)) return
-    setPost(null); setPostError(''); setComments(null); setCommentError(''); setComment('')
+    setPost(null); setPostError(''); setComments(null); setCommentError(''); setComment(''); setReplyTo(null); setCommentLikes({})
     if (!isId(id)) { setPostError('글을 선택해 주세요. 목록에서 다시 열 수 있어요.'); return }
     const controller = new AbortController()
     api.view(id, controller.signal).then(async value => {
@@ -158,10 +160,12 @@ export function useCommunity({ screen, route, notify }) {
     if (!post) return
     if (!comment.trim()) { notify('댓글을 입력해 주세요.'); return }
     const originalRoute = route
+    const content = replyTo ? '@' + replyTo.nickname + ' ' + comment.trim() : comment.trim()
     perform(async () => {
-      await api.addComment(post.id, comment)
+      await api.addComment(post.id, content)
       if (routeRef.current !== originalRoute) return
       setComment('')
+      setReplyTo(null)
       setPost(current => current && ({ ...current, commentCount: current.commentCount + 1 }))
       try { setComments(await api.comments(post.id)); setCommentError('') }
       catch (error) { setCommentError(error.message) }
@@ -209,7 +213,8 @@ export function useCommunity({ screen, route, notify }) {
     filter: value => { setMode(value); setPage(0) },
     order: value => { setSort(value); setPage(0) },
     own: value => { setMine(value); setPage(0) }, setPage,
-    post, postError, comments, commentError, comment, setComment, openPost, like, removePost,
+    post, postError, comments, commentError, comment, setComment, replyTo, setReplyTo, commentLikes,
+    toggleCommentLike: id => setCommentLikes(current => ({ ...current, [id]: !current[id] })), openPost, like, removePost,
     edit: () => go(`write-post?edit=${post.id}`), addComment, removeComment, moreComments,
     back: () => { if (editId && post) openPost(post); else go('community') }, go,
   }
