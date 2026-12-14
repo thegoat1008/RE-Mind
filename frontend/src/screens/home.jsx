@@ -28,7 +28,7 @@ function Character({ className }) {
     </div>;
 }
 export default function Component071() {
-  const { notificationsRead } = useContext(DesignContext)
+  const { notificationsRead, user } = useContext(DesignContext)
   return <div className="design-1" data-node-id="179:6714" data-name="07-1 홈">
       <div className="design-126" data-node-id="179:6715" data-name="Status Bar">
         <div className="design-3" data-node-id="I179:6715;486:2224" data-name="Status">
@@ -66,7 +66,7 @@ export default function Component071() {
         <div className="design-231" data-node-id="179:6717" data-name="Header">
           <div className="design-232" data-node-id="179:6718" data-name="Frame">
             <p className="design-233" data-node-id="179:6719">
-              안녕하세요, 지은님
+              {`안녕하세요, ${user?.name || '지은'}님`}
             </p>
             <p className="design-234" data-node-id="179:6720">
               오늘도 저와 함께해요

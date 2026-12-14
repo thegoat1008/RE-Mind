@@ -1,7 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../designRuntime.jsx'
+import { useContext } from 'react'
+import { h, Fragment, DesignContext } from '../designRuntime.jsx'
 
 const imgStatusDarkBackgroundMask = `/assets/figma-v2/c9227.svg`;
 const imgNetworkSignalDark = `/assets/figma-v2/4c652.svg`;
@@ -24,6 +25,7 @@ function Chip({ className, nodeId, label = "칩", state = "default" }) {
     </div>;
 }
 export default function Component11() {
+  const user = useContext(DesignContext).user
   return <div className="design-1" data-node-id="179:6116" data-name="11 내 설정">
       <div className="design-2" data-node-id="179:6117" data-name="Status Bar">
         <div className="design-3" data-node-id="I179:6117;486:2224" data-name="Status">
@@ -65,15 +67,15 @@ export default function Component11() {
           <div className="design-53" data-node-id="179:6121" data-name="프로필">
             <div className="design-54" data-node-id="179:6122" data-name="avatar">
               <p className="design-55" data-node-id="179:6123">
-                지
+                {user ? [...user.name][0] : '지'}
               </p>
             </div>
             <div className="design-39" data-node-id="179:6124" data-name="text">
               <p className="design-40" data-node-id="179:6125">
-                김지은
+                {user?.name || '김지은'}
               </p>
               <p className="design-41" data-node-id="179:6126">
-                jieun.kim@gmail.com
+                {user?.email || 'jieun.kim@gmail.com'}
               </p>
             </div>
             <p className="design-56" data-node-id="179:6127">
