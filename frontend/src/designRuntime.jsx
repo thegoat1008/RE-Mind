@@ -169,18 +169,14 @@ function CodeSlot({ children, ...props }) {
   const app = useContext(DesignContext)
   const index = Number(props['data-name'].split('/')[1]) - 1
   const value = app.verificationCode[index] || ''
-  const placeholder = React.Children.toArray(children).find((child) => child.type === 'p')
-  const codeStarted = app.verificationCode.some(Boolean)
   return <div {...props}>
     <input className="design-295 verification-input" inputMode="numeric" maxLength={4}
       aria-label={`인증 코드 ${props['data-name'].split('/')[1]}번째 자리`}
-      placeholder={textOf(placeholder)}
       value={value}
       onChange={(event) => {
         const digits = event.target.value.replace(/\D/g, '').slice(0, 4)
         app.setVerificationCode(index, digits)
       }} />
-    {!placeholder && !value && !codeStarted && children}
   </div>
 }
 

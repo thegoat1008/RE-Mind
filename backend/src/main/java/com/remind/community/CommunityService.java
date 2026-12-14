@@ -140,8 +140,13 @@ public class CommunityService {
         CommunityMember viewer = member(authorization, false);
         findPost(id, false);
         validatePage(page, size);
-        var result = comments.findByPostId(id, PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))));
-        return new PageView<>(result.stream().map(c -> commentView(c, viewer)).toList(), page,
+        var result = comments.findByPostIdAndParentIdIsNull(id, PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))));
+        var replies = result.isEmpty() ? List.<CommunityComment>of() : comments
+                .findByPostIdAndParentIdInOrderByCreatedAtAscIdAsc(id, result.stream().map(c -> c.id).toList());
+        return new PageView<>(result.stream().map(c -> {
+            var children = replies.stream().filter(r -> c.id.equals(r.parentId)).map(r -> commentView(r, viewer)).toList();
+            return commentView(c, viewer, children);
+        }).toList(), page,
                 result.getTotalPages(), result.getTotalElements(), result.hasNext());
     }
 
@@ -149,7 +154,16 @@ public class CommunityService {
         CommunityMember author = member(authorization, true);
         CommunityPost post = findPost(id, true);
         if (request == null) throw bad("댓글을 입력해 주세요.");
-        CommunityComment comment = comments.save(new CommunityComment(post, author, text(request.content(), "댓글", 1000)));
+        Long parentId = null;
+        if (request.parentId() != null) {
+            var parent = comments.findById(request.parentId()).filter(c -> c.post.getId().equals(id))
+                    .orElseThrow(() -> missing("답글을 남길 댓글을 찾을 수 없어요."));
+            if (Boolean.TRUE.equals(parent.deleted)) throw bad("삭제된 댓글에는 답글을 남길 수 없어요.");
+            parentId = parent.parentId == null ? parent.id : parent.parentId;
+        }
+        CommunityComment comment = new CommunityComment(post, author, text(request.content(), "댓글", 1000));
+        comment.parentId = parentId;
+        comments.save(comment);
         post.commentCount++;
         return commentView(comment, author);
     }
@@ -160,7 +174,17 @@ public class CommunityService {
         CommunityComment comment = comments.findById(commentId).filter(c -> c.post.getId().equals(postId))
                 .orElseThrow(() -> missing("댓글을 찾을 수 없어요."));
         owner(comment.author, author);
-        comments.delete(comment);
+        if (Boolean.TRUE.equals(comment.deleted)) throw missing("이미 삭제된 댓글이에요.");
+        if (comment.parentId == null && comments.existsByParentId(comment.id)) {
+            comment.deleted = true;
+            comment.content = "";
+        } else {
+            comments.delete(comment);
+            comments.flush();
+            if (comment.parentId != null && !comments.existsByParentId(comment.parentId)) {
+                comments.findById(comment.parentId).filter(c -> Boolean.TRUE.equals(c.deleted)).ifPresent(comments::delete);
+            }
+        }
         post.commentCount--;
     }
 
@@ -185,7 +209,14 @@ public class CommunityService {
     }
 
     private CommentView commentView(CommunityComment c, CommunityMember viewer) {
-        return new CommentView(c.id, c.author.getNickname(), c.content, c.createdAt, viewer != null && c.author.getId().equals(viewer.id));
+        return commentView(c, viewer, List.of());
+    }
+
+    private CommentView commentView(CommunityComment c, CommunityMember viewer, List<CommentView> replies) {
+        boolean deleted = Boolean.TRUE.equals(c.deleted);
+        return new CommentView(c.id, deleted ? "" : c.author.getNickname(), deleted ? "삭제된 댓글이에요." : c.content,
+                c.createdAt, !deleted && viewer != null && c.author.getId().equals(viewer.id), c.parentId,
+                !deleted && c.author.getId().equals(c.post.author.getId()), deleted, replies);
     }
 
     private void owner(CommunityMember expected, CommunityMember actual) {

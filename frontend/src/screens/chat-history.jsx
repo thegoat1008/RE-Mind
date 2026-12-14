@@ -32,7 +32,7 @@ export default function ChatHistory() {
       setLoading(false)
     })
     return () => controller.abort()
-  }, [reload])
+  }, [reload, preview])
 
   return <div className="design-1 chat-history-screen" data-name="09-3 AI 챗팅 · 이전 대화">
     <div className="chat-history-status" aria-hidden="true">
@@ -47,18 +47,25 @@ export default function ChatHistory() {
         <h1>이전 대화</h1>
       </header>
       <div className="chat-history-list">
-        {rows.map((row, index) => <button type="button" className="chat-history-card" key={index}
-          onClick={() => { window.location.hash = '/chat' }} aria-label={row.title + ' 이어서 대화하기'}>
+        {rows.map((row, index) => <button type="button" className="chat-history-card" key={row.id || index}
+          onClick={() => { window.location.hash = preview ? '/chat?preview=design' : '/chat' }} aria-label={row.title + ' 이어서 대화하기'}>
           <span className="chat-history-meta">
             <span className={'chat-history-tag ' + (row.mode === '공감' ? 'is-empathy' : '')}>{row.mode}</span>
             <span className="chat-history-when">{row.when}</span>
           </span>
-          <span className="chat-history-title">{row.title}</span>
-          <span className="chat-history-chevron" aria-hidden="true">›</span>
+          <span className="chat-history-summary">
+            <span className="chat-history-title">{row.title}</span>
+            <svg className="chat-history-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
         </button>)}
         {loading && <p className="chat-history-message" role="status">이전 대화를 불러오고 있어요…</p>}
         {error && <div className="chat-history-message" role="alert"><p>{error}</p><button type="button" onClick={() => setReload((value) => value + 1)}>다시 시도</button></div>}
-        {!loading && !error && rows.length === 0 && <p className="chat-history-message">아직 나눈 대화가 없어요.</p>}
+        {!loading && !error && rows.length === 0 && <div className="chat-history-message">
+          <p>아직 나눈 대화가 없어요.</p>
+          <button type="button" onClick={() => { window.location.hash = '/chat-modes' }}>온이와 대화 시작하기</button>
+        </div>}
       </div>
       {rows.length > 0 && <p className="chat-history-help">이어서 하면 온이가 이전 이야기를 참고해요.</p>}
       {!preview && <p className="chat-history-session-note">현재 브라우저 세션의 대화만 표시돼요.</p>}

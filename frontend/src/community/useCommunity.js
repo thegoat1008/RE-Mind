@@ -156,18 +156,24 @@ export function useCommunity({ screen, route, notify }) {
     if (!post?.mine || !window.confirm('이 글과 댓글을 삭제할까요? 삭제하면 복구할 수 없어요.')) return
     perform(async () => { await api.remove(post.id); go('community') })
   }
+  async function reloadComments(postId) {
+    const pages = await Promise.all(Array.from({ length: (comments?.page ?? 0) + 1 }, (_, page) => api.comments(postId, page)))
+    if (routeRef.current !== route) return
+    setComments({ ...pages.at(-1), items: pages.flatMap(page => page.items) })
+    setCommentError('')
+  }
   function addComment() {
     if (!post) return
     if (!comment.trim()) { notify('댓글을 입력해 주세요.'); return }
     const originalRoute = route
-    const content = replyTo ? '@' + replyTo.nickname + ' ' + comment.trim() : comment.trim()
+    const content = comment.trim()
     perform(async () => {
-      await api.addComment(post.id, content)
+      await api.addComment(post.id, content, replyTo?.id ?? null)
       if (routeRef.current !== originalRoute) return
       setComment('')
       setReplyTo(null)
       setPost(current => current && ({ ...current, commentCount: current.commentCount + 1 }))
-      try { setComments(await api.comments(post.id)); setCommentError('') }
+      try { await reloadComments(post.id) }
       catch (error) { setCommentError(error.message) }
     })
   }
@@ -178,7 +184,7 @@ export function useCommunity({ screen, route, notify }) {
       await api.removeComment(post.id, value.id)
       if (routeRef.current !== originalRoute) return
       setPost(current => current && ({ ...current, commentCount: Math.max(0, current.commentCount - 1) }))
-      try { setComments(await api.comments(post.id)); setCommentError('') }
+      try { await reloadComments(post.id) }
       catch (error) { setCommentError(error.message) }
     })
   }
